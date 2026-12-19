@@ -167,7 +167,15 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
 .dial svg{width:100%;height:100%}
 .ring{transition:stroke-dashoffset .25s linear}
 .stream{animation:fall .5s linear infinite}
+#devWrap{transform-origin:100px 120px;transform-box:view-box}
+#devWrap.swirl{animation:swirl .9s ease-in-out infinite}
+@keyframes swirl{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.bub{animation:bub 1.6s ease-in infinite;opacity:0}
+@keyframes bub{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+.drip{animation:drip .8s cubic-bezier(.5,0,1,1) infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
 @keyframes fall{to{stroke-dashoffset:-16}}
+.pourg{font:400 20px "Do Hyeon";color:var(--water);min-height:24px;margin-top:2px}
 .clock{font:400 56px/1 "Do Hyeon";font-variant-numeric:tabular-nums;margin-top:6px}
 .cur{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0 10px;text-align:left}
 .cur h2{font-size:28px;display:flex;justify-content:space-between;gap:8px}
@@ -177,6 +185,7 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
 .nx{color:var(--mute);font-size:14px;text-align:left}
 .ctrl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;margin-top:16px}
 .ctrl .pri{font-size:18px;min-height:56px}
+.ctrl button{padding:0 8px;font-size:15px;white-space:nowrap}
 .done{padding:30px 10px}
 .done h2{font-size:40px;margin-bottom:8px}
 </style>
@@ -185,15 +194,11 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
     <svg viewBox="0 0 200 200" aria-hidden="true">
       <circle cx="100" cy="100" r="92" fill="none" stroke="var(--line)" stroke-width="8"/>
       <circle id="ring" class="ring" cx="100" cy="100" r="92" fill="none" stroke="var(--water)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="578" stroke-dashoffset="578"/>
-      <line id="stream" class="stream" x1="100" y1="30" x2="100" y2="74" stroke="var(--water)" stroke-width="4" stroke-dasharray="8 8" opacity="0"/>
-      <clipPath id="cone"><path d="M50 74 L150 74 L112 140 L88 140 Z"/></clipPath>
-      <rect id="lvl" x="40" y="140" width="120" height="0" fill="var(--water)" opacity=".8" clip-path="url(#cone)"/>
-      <path d="M50 74 L150 74 L112 140 L88 140 Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
-      <rect x="70" y="146" width="60" height="8" rx="3" fill="var(--roast2)"/>
-      <path d="M72 158 h56 v20 a8 8 0 0 1 -8 8 h-40 a8 8 0 0 1 -8 -8z" fill="none" stroke="var(--ink)" stroke-width="4"/>
-      <text id="pour" x="100" y="112" text-anchor="middle" font-family="Do Hyeon" font-size="20" fill="var(--ink)"></text>
+      <g id="devWrap"><g id="dev"></g></g>
+      <line id="stream" class="stream" x1="100" y1="22" x2="100" y2="60" stroke="var(--water)" stroke-width="4" stroke-dasharray="8 8" opacity="0"/>
     </svg>
   </div>
+  <div class="pourg" id="pour"></div>
   <div class="clock" id="clock">0:00</div>
   <div class="cur"><h2><b id="cl"></b><span id="cg"></span></h2><p id="cn"></p><div class="cd" id="cd"></div></div>
   <div class="nx" id="nx"></div>
@@ -288,12 +293,12 @@ const cur=()=>all().find(r=>r.id===st.id);
 const scale=()=>{const r=cur();return st.c*st.r/r.water};
 
 function openDetail(id,keep){st.id=id;const r=cur();if(!r)return show('home');
- if(!keep){st.c=r.c;st.r=+(r.water/r.c).toFixed(1)}
+ if(!keep){st.c=r.c;st.r=r.water/r.c}
  $('htitle').textContent=r.name;$('hsub').textContent=`${M[r.m]||r.m} · ${r.by}`;
  $('editBtn').classList.toggle('hide',!r.mine);$('delBtn').classList.toggle('hide',!r.mine);
  renderDetail();show('detail')}
 function renderDetail(){const r=cur(),k=scale();
- $('cof').value=st.c;$('rat').value=st.r;
+ $('cof').value=st.c;$('rat').value=+st.r.toFixed(1);
  const w=st.c*st.r;$('dwater').textContent=rnd(w)+'g'+(r.ice?` + 얼음 ${rnd(r.ice*k)}g`:'');
  $('dmeta').innerHTML=[r.champ?`세계 브루어스컵 ${esc(r.champ)} 우승`:'',`물 온도 ${esc(r.temp)}℃`,`분쇄 ${esc(r.grind)}`,r.gear?esc(r.gear):'',`총 ${fmt(tot(r))}`].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
  let t=0;$('dsteps').innerHTML=r.steps.map(s=>{const h=`<li><span class="tm">${fmt(t)}</span><div>${esc(s.t)}${s.n?`<small>${esc(s.n)}</small>`:''}</div><span class="g">${s.w!=null?rnd(s.w*k)+'g까지':''}</span></li>`;t+=s.d;return h}).join('');
@@ -305,22 +310,55 @@ let el=0,run=false,last=0,raf=0,beeped={},ac=null,wl=null;
 function stepAt(t){const r=cur();let a=0;for(let i=0;i<r.steps.length;i++){if(t<a+r.steps[i].d)return{i,a};a+=r.steps[i].d}return{i:r.steps.length,a}}
 function prevW(i){const r=cur();for(let j=i-1;j>=0;j--)if(r.steps[j].w!=null)return r.steps[j].w;return 0}
 function beep(f=880,d=.15){if(!$('snd').checked)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function startBrew(){el=0;run=false;beeped={};show('brew');$('htitle').textContent=cur().name;$('hsub').textContent=`원두 ${st.c}g · 물 ${rnd(st.c*st.r)}g`;draw()}
+function startBrew(){el=0;run=false;beeped={};drawDev.k=null;show('brew');$('htitle').textContent=cur().name;$('hsub').textContent=`원두 ${st.c}g · 물 ${rnd(st.c*st.r)}g`;draw()}
 function draw(){const r=cur(),k=scale(),T=tot(r);const {i,a}=stepAt(el);
  $('clock').textContent=fmt(el)+' / '+fmt(T);
  $('ring').style.strokeDashoffset=578*(1-Math.min(1,el/T));
- if(i>=r.steps.length){$('cl').textContent='추출 완료';$('cg').textContent='';$('cn').textContent='맛있게 드세요. 다음엔 비율이나 분쇄도를 조금씩 바꿔 보세요.';$('cd').textContent='';$('nx').textContent='';$('playB').textContent='다시 하기';$('stream').setAttribute('opacity',0);$('pour').textContent='';lvl(1);return}
+ if(i>=r.steps.length){$('devWrap').classList.remove('swirl');$('stream').setAttribute('opacity',0);$('cl').textContent='추출 완료';$('cg').textContent='';$('cn').textContent='맛있게 드세요. 다음엔 비율이나 분쇄도를 조금씩 바꿔 보세요.';$('cd').textContent='';$('nx').textContent='';$('playB').textContent='다시 하기';$('stream').setAttribute('opacity',0);$('pour').textContent='';lvl(1);return}
  const s=r.steps[i],p=(el-a)/s.d,pw=prevW(i);
  const target=s.w??pw, now=s.w!=null?pw+(s.w-pw)*Math.min(1,p):pw;
  $('cl').textContent=s.t;$('cg').textContent=s.w!=null?rnd(s.w*k)+'g까지':'';
  $('cn').textContent=s.n||(s.w!=null?'천천히 원을 그리며 부어 주세요':'기다려 주세요');
  $('cd').textContent='남은 시간 '+fmt(a+s.d-el);
  const n=r.steps[i+1];$('nx').textContent=n?`다음: ${n.t}${n.w!=null?' · '+rnd(n.w*k)+'g까지':''}`:'다음: 완료';
+ const ac=actOf(s),d=DEV[devOf(r.m)],pi=r.steps.findIndex(x=>actOf(x).press),span=d.bot-d.top-24;
+ const plunge=d.press?(ac.press?Math.min(1,p)*span:(pi>=0&&i>pi?span:0)):0;
+ const key=i+'|'+(ac.wait&&run)+'|'+ac.valve+'|'+Math.round(plunge);
+ if(drawDev.k!==key){drawDev.k=key;drawDev({wait:ac.wait&&run,valve:ac.valve,plunge})}
+ $('devWrap').classList.toggle('swirl',ac.swirl&&run);
  $('stream').setAttribute('opacity',s.w!=null&&run?1:0);
- $('pour').textContent=rnd(now*k)+'g';
+ $('pour').textContent='부은 물 '+rnd(now*k)+'g';
  const maxW=Math.max(...r.steps.map(x=>x.w||0))||1;lvl(now/maxW);
  $('playB').textContent=run?'일시정지':(el>0?'계속':'시작')}
-function lvl(f){const h=66*Math.min(1,f);$('lvl').setAttribute('y',140-h);$('lvl').setAttribute('height',h)}
+/* 도구별 그림: body=물이 차는 영역, top/bot=물 높이 범위, sy=물줄기 끝 */
+const INK='var(--ink)',W='var(--water)',BR='var(--roast2)';
+const ln=(d,w=4)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const server=(y)=>ln(`M74 ${y} h52 l-4 ${178-y} q-1 6 -7 6 h-30 q-6 0 -7 -6 z`)+`<rect class="drip" x="98" y="${y-10}" width="4" height="6" rx="2" fill="${BR}"/>`;
+const DEV={
+ cone:{body:'M50 64 L150 64 L112 128 L88 128 Z',top:64,bot:128,sy:62,extra:()=>`<rect x="72" y="132" width="56" height="7" rx="3" fill="${BR}"/>`+server(146)},
+ flat:{body:'M52 66 L148 66 L130 124 L70 124 Z',top:66,bot:124,sy:64,extra:()=>ln('M66 80 L76 120 M134 80 L124 120',2)+`<rect x="68" y="128" width="64" height="7" rx="3" fill="${BR}"/>`+server(144)},
+ switch:{body:'M50 60 L150 60 L112 120 L88 120 Z',top:60,bot:120,sy:58,extra:v=>`<rect x="70" y="122" width="60" height="16" rx="5" fill="${BR}"/><circle cx="136" cy="130" r="6" fill="${v?W:'var(--mute)'}"/>`+(v?`<rect class="drip" x="98" y="140" width="4" height="6" rx="2" fill="${BR}"/>`:'')+ln('M76 150 h48 l-3 26 q-1 6 -7 6 h-28 q-6 0 -7 -6 z')},
+ chemex:{body:'M60 50 L140 50 L108 102 L92 102 Z',top:50,bot:102,sy:48,extra:()=>ln('M92 102 L108 102 L146 162 Q148 172 138 172 L62 172 Q52 172 54 162 Z')+`<path d="M84 96 h32 l-4 14 h-24 z" fill="#b07a4a"/><rect class="drip" x="98" y="112" width="4" height="6" rx="2" fill="${BR}"/>`},
+ aero:{body:'M70 50 H130 V140 H70 Z',top:50,bot:140,sy:48,press:true,extra:()=>ln('M64 140 h72',5)+ln('M78 150 h44 v24 q0 6 -6 6 h-32 q-6 0 -6 -6 z')+ln('M122 156 q12 0 12 10 q0 10 -12 10',3)},
+ french:{body:'M64 62 H136 V166 Q136 172 130 172 H70 Q64 172 64 166 Z',top:62,bot:172,sy:40,press:true,extra:()=>ln('M136 80 q18 0 18 24 q0 24 -18 24')+`<rect x="60" y="52" width="80" height="9" rx="3" fill="${BR}"/>`},
+ dripbag:{body:'M66 92 H134 V166 Q134 174 126 174 H74 Q66 174 66 166 Z',top:92,bot:174,sy:40,extra:()=>`<rect x="78" y="56" width="44" height="46" rx="3" fill="#e9dccd" stroke="${INK}" stroke-width="3"/><path d="M70 74 L78 66 M130 74 L122 66" stroke="${INK}" stroke-width="3"/>`+ln('M134 112 q16 0 16 18 q0 18 -16 18')},
+ iced:{body:'M50 58 L150 58 L112 116 L88 116 Z',top:58,bot:116,sy:56,extra:()=>`<rect x="72" y="120" width="56" height="7" rx="3" fill="${BR}"/>`+ln('M74 134 h52 l-4 40 q-1 6 -7 6 h-30 q-6 0 -7 -6 z')+[[84,156],[102,162],[110,148],[90,170]].map(([x,y])=>`<rect x="${x}" y="${y}" width="11" height="11" rx="2" fill="#dbeaf7" stroke="${W}" stroke-width="1.5"/>`).join('')+`<rect class="drip" x="98" y="128" width="4" height="6" rx="2" fill="${BR}"/>`}
+};
+const devOf=m=>({v60:'cone',origami:'flat',kalita:'flat',bluebottle:'flat',other:'flat',switch:'switch',chemex:'chemex',aero:'aero',french:'french',dripbag:'dripbag',iced:'iced'}[m]||'cone');
+let curDev=null;
+function drawDev(state){const d=DEV[devOf(cur().m)];curDev=d;
+ const plunge=d.press?(state.plunge??0):null;
+ const ph=d.press?`<g>${ln(`M100 ${(d===DEV.french?20:30)+plunge} V${d.top+6+plunge}`,4)}<rect x="${d===DEV.french?66:72}" y="${d.top+4+plunge}" width="${d===DEV.french?68:56}" height="6" rx="2" fill="${INK}"/></g>`:'';
+ const bubbles=state.wait?[[86,0],[102,.5],[116,1]].map(([x,dl])=>`<circle class="bub" cx="${x}" cy="${d.top+22}" r="3" fill="#fff" style="animation-delay:${dl}s"/>`).join(''):'';
+ $('dev').innerHTML=`<clipPath id="devClip"><path d="${d.body}"/></clipPath>
+  <path d="${d.body}" fill="var(--card)"/>
+  <rect id="lvl" x="30" y="${d.bot}" width="140" height="0" fill="${W}" opacity=".8" clip-path="url(#devClip)"/>
+  <rect id="grounds" x="30" y="${d.bot-10}" width="140" height="10" fill="#6b3f22" opacity=".85" clip-path="url(#devClip)"/>
+  ${bubbles}${ln(d.body)}${d.extra(state.valve)}${ph}`;
+ $('stream').setAttribute('y2',d.sy);
+}
+function actOf(s){const t=s.t+' '+(s.n||'');return{swirl:/스핀|돌리|스월|섞기|젓기|크러스트/.test(t),press:/누르기|플런저/.test(t),wait:s.w==null&&!/누르기|따르기|빼기|걸기|드로다운|내리기|열기/.test(t),valve:!/닫/.test(s.t)}}
+function lvl(f){if(!curDev)return;const h=(curDev.bot-curDev.top)*Math.min(1,f);$('lvl').setAttribute('y',curDev.bot-h);$('lvl').setAttribute('height',h)}
 function tick(ts){if(!run)return;el+=(ts-last)/1000;last=ts;const r=cur(),T=tot(r);
  const {i,a}=stepAt(el);if(i<r.steps.length){const left=a+r.steps[i].d-el;
   for(const sec of[3,2,1])if(left<=sec&&!beeped[i+'-'+sec]){beeped[i+'-'+sec]=1;beep(660,.08)}}
