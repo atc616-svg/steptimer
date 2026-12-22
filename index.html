@@ -199,7 +199,7 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
 .scd.hot{color:#d93a2b}
 .act{font:400 34px/1.1 "Do Hyeon";color:var(--water);margin:4px 0 2px}
 .gauge{display:flex;align-items:center;justify-content:center;gap:10px;font:400 24px "Do Hyeon";margin-top:4px}
-.gauge #gnow{color:var(--water);min-width:3ch;text-align:right}.gauge #gtgt{color:var(--mute);min-width:4ch;text-align:left}
+.gauge #gnow{color:var(--water);min-width:3ch;text-align:right;white-space:nowrap}.gauge #gtgt{color:var(--mute);min-width:4ch;text-align:left}
 .gbar{width:min(52vw,220px);height:14px;border-radius:8px;background:var(--waterSoft);overflow:hidden}
 .gbar i{display:block;height:100%;width:0;background:var(--water);border-radius:8px;transition:width .2s linear}
 .tline{color:var(--mute);font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums}
@@ -212,6 +212,9 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
 .cur p{margin:4px 0 0;color:var(--mute)}
 .cd{font:400 22px "Do Hyeon";color:var(--roast2)}
 .nx{color:var(--mute);font-size:14px;text-align:left}
+.obs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:12px}
+.obs button{min-height:52px;font-size:16px;font-weight:800;border:2px solid var(--water);color:var(--water);background:var(--card)}
+.obs #doneB{background:var(--water);color:#fff}
 .ctrl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;margin-top:16px}
 .ctrl .pri{font-size:18px;min-height:56px}
 .ctrl button{padding:0 8px;font-size:15px;white-space:nowrap}
@@ -233,6 +236,7 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
   <div class="tline" id="clock"></div>
   <p class="tip" id="cn"></p>
   <div class="nxc" id="nx"></div>
+  <div class="obs hide" id="obs"><button id="doneB">다 빠졌어요</button><button id="extB">+15초</button></div>
   <div class="ctrl"><button id="resetB">처음부터</button><button class="pri" id="playB">시작</button><button id="skipB">다음 단계</button></div>
   <label style="display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px;font-size:14px;color:var(--mute)"><input type="checkbox" id="snd" checked style="width:20px;height:20px"> 소리 알림</label>
 </section>
@@ -376,16 +380,19 @@ function keepAmt(){const r=cur();if(!r)return;const changed=Math.abs(st.c-r.c)>.
 
 /* 타이머 */
 let el=0,run=false,last=0,raf=0,beeped={},ac=null,wl=null;
-function stepAt(t){const r=cur();let a=0;for(let i=0;i<r.steps.length;i++){if(t<a+r.steps[i].d)return{i,a};a+=r.steps[i].d}return{i:r.steps.length,a}}
+let ext={};const durOf=i=>Math.max(0,cur().steps[i].d+(ext[i]||0));const totRun=()=>cur().steps.reduce((a,s,i)=>a+durOf(i),0);
+const isObs=s=>kindOf(s)==='drain'||/70%|빠질 때까지|빠지면/.test(s.t+' '+(s.n||''));
+function stepAt(t){const r=cur();let a=0;for(let i=0;i<r.steps.length;i++){if(t<a+durOf(i))return{i,a};a+=durOf(i)}return{i:r.steps.length,a}}
 function prevW(i){const r=cur();for(let j=i-1;j>=0;j--)if(r.steps[j].w!=null)return r.steps[j].w;return 0}
 function beep(f=880,d=.15){if(!$('snd').checked)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function startBrew(){el=0;run=false;beeped={};drawDev.k=null;show('brew');$('htitle').textContent=cur().name;$('hsub').textContent=`원두 ${st.c}g · 물 ${rnd(st.c*st.r)}g`;draw()}
-function draw(){const r=cur(),k=scale(),T=tot(r);const {i,a}=stepAt(el);
+function startBrew(){el=0;run=false;beeped={};ext={};drawDev.k=null;show('brew');$('htitle').textContent=cur().name;$('hsub').textContent=`원두 ${st.c}g · 물 ${rnd(st.c*st.r)}g`;draw()}
+function draw(){const r=cur(),k=scale(),T=totRun();const {i,a}=stepAt(el);
  $('ring').style.strokeDashoffset=578*(1-Math.min(1,el/T));
  const total=rnd(st.c*st.r);
- if(i>=r.steps.length){$('devWrap').classList.remove('swirl');$('stream').setAttribute('opacity',0);$('scd').textContent=fmt(T);$('scd').classList.remove('hot');$('cl').textContent='추출 완료';$('cn').textContent='맛있게 드세요. 다음엔 비율이나 분쇄도를 조금씩 바꿔 보세요.';$('nx').innerHTML='';$('gauge').classList.add('hide');$('clock').textContent=`총 시간 ${fmt(T)} · 물 ${total}g`;$('playB').textContent='다시 하기';lvl(1);return}
- const s=r.steps[i],p=(el-a)/s.d,pw=prevW(i);
- const now=s.w!=null?pw+(s.w-pw)*Math.min(1,p):pw, left=a+s.d-el;
+ if(i>=r.steps.length){$('devWrap').classList.remove('swirl');$('stream').setAttribute('opacity',0);$('scd').textContent=fmt(T);$('scd').classList.remove('hot');$('cl').textContent='추출 완료';$('cn').textContent=advice();$('nx').innerHTML='';$('gauge').classList.add('hide');{const ls=r.steps[r.steps.length-1];$('obs').classList.toggle('hide',!isObs(ls));$('doneB').classList.add('hide');$('extB').textContent='아직 덜 빠졌어요 +15초'}$('clock').textContent=`총 시간 ${fmt(T)} · 물 ${total}g`;$('playB').textContent='다시 하기';lvl(1);return}
+ const s=r.steps[i],sd=durOf(i)||1,p=(el-a)/sd,pw=prevW(i);
+ const now=s.w!=null?pw+(s.w-pw)*Math.min(1,p):pw, left=a+sd-el;
+ $('obs').classList.toggle('hide',!isObs(s));$('extB').textContent='+15초';$('doneB').classList.remove('hide');
  $('scd').textContent=fmt(Math.ceil(left-1e-6));$('scd').classList.toggle('hot',run&&left<=3.05);
  $('cl').textContent=s.t;
  $('cn').textContent=s.n||(s.w!=null?'천천히 원을 그리며 부어 주세요':'기다려 주세요');
@@ -399,7 +406,7 @@ function draw(){const r=cur(),k=scale(),T=tot(r);const {i,a}=stepAt(el);
  if(drawDev.k!==key){drawDev.k=key;drawDev({wait:ac.wait&&run,valve:ac.valve,plunge})}
  $('devWrap').classList.toggle('swirl',ac.swirl&&run);
  $('stream').setAttribute('opacity',s.w!=null&&run?1:0);
- const maxW=Math.max(...r.steps.map(x=>x.w||0))||1;lvl(now/maxW);
+ const maxW=Math.max(...r.steps.map(x=>x.w||0))||1;lvl((kindOf(s)==='drain'?Math.max(0,1-p):1)*now/maxW);
  $('playB').textContent=run?'일시정지':(el>0?'계속':'시작')}
 /* 도구별 그림: body=물이 차는 영역, top/bot=물 높이 범위, sy=물줄기 끝 */
 const INK='var(--ink)',W='var(--water)',BR='var(--roast2)';
@@ -430,8 +437,8 @@ function drawDev(state){const d=DEV[devOf(cur().m)];curDev=d;
 }
 function actOf(s){const t=s.t+' '+(s.n||'');if(s.k)return{swirl:s.k==='swirl'||s.k==='stir',press:s.k==='press',wait:s.k==='wait',valve:!/닫/.test(s.t)};return{swirl:/스핀|돌리|스월|섞기|젓기|크러스트/.test(t),press:/누르기|플런저/.test(t),wait:s.w==null&&!/누르기|따르기|빼기|걸기|드로다운|내리기|열기/.test(t),valve:!/닫/.test(s.t)}}
 function lvl(f){if(!curDev)return;const h=(curDev.bot-curDev.top)*Math.min(1,f);$('lvl').setAttribute('y',curDev.bot-h);$('lvl').setAttribute('height',h)}
-function tick(ts){if(!run)return;el+=(ts-last)/1000;last=ts;const r=cur(),T=tot(r);
- const {i,a}=stepAt(el);if(i<r.steps.length){const left=a+r.steps[i].d-el;
+function tick(ts){if(!run)return;el+=(ts-last)/1000;last=ts;const r=cur(),T=totRun();
+ const {i,a}=stepAt(el);if(i<r.steps.length){const left=a+durOf(i)-el;
   for(const sec of[3,2,1])if(left<=sec&&!beeped[i+'-'+sec]){beeped[i+'-'+sec]=1;beep(660,.08)}}
  const pi=stepAt(el-((ts-last)/1000)).i;
  if(!beeped['s'+i]){beeped['s'+i]=1;if(el>0.3){beep(990,.3);try{navigator.vibrate?.(200)}catch(e){}}}
@@ -439,9 +446,19 @@ function tick(ts){if(!run)return;el+=(ts-last)/1000;last=ts;const r=cur(),T=tot(
  draw();if(run)raf=requestAnimationFrame(tick)}
 async function wake(){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
 function relWake(){try{wl?.release();wl=null}catch(e){}}
-function play(){const T=tot(cur());if(el>=T){el=0;beeped={}}
+function play(){const T=totRun();if(el>=T){el=0;beeped={};ext={}}
  run=!run;if(run){try{ac=ac||new AudioContext();ac.resume()}catch(e){};beeped['s'+stepAt(el).i]=1;if(el===0)beep(990,.3);last=performance.now();wake();raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);relWake()}draw()}
-function skip(){const r=cur();const {i,a}=stepAt(el);if(i>=r.steps.length)return;el=a+r.steps[i].d;beeped['s'+(i+1)]=1;if(el>=tot(r)){run=false;relWake()}else beep(990,.2);last=performance.now();draw()}
+function skip(){const r=cur();const {i,a}=stepAt(el);if(i>=r.steps.length)return;el=a+durOf(i);beeped['s'+(i+1)]=1;if(el>=totRun()){run=false;relWake()}else beep(990,.2);last=performance.now();draw()}
+
+function advice(){const r=cur();let d=0,obs=false;r.steps.forEach((s,i)=>{if(isObs(s)){obs=true;d+=ext[i]||0}});
+ if(!obs)return '맛있게 드세요. 다음엔 비율이나 분쇄도를 조금씩 바꿔 보세요.';
+ const sec=Math.round(Math.abs(d));
+ if(d<=-10)return `레시피보다 ${sec}초 빨리 빠졌어요. 맛이 묽거나 시큼했다면 다음엔 분쇄를 조금 더 가늘게 해 보세요.`;
+ if(d>=10)return `레시피보다 ${sec}초 늦게 빠졌어요. 맛이 쓰거나 텁텁했다면 다음엔 분쇄를 조금 더 굵게 해 보세요.`;
+ return '레시피 시간과 거의 같게 빠졌어요. 지금 분쇄도가 잘 맞아요.'}
+function finishNow(){const r=cur();const {i,a}=stepAt(el);if(i>=r.steps.length)return;ext[i]=(ext[i]||0)-(a+durOf(i)-el);beeped['s'+(i+1)]=1;if(el>=totRun()-0.01){el=totRun();run=false;cancelAnimationFrame(raf);relWake();beep(1200,.4)}else beep(990,.2);last=performance.now();draw()}
+function extend(){const r=cur();let {i}=stepAt(el);if(i>=r.steps.length)i=r.steps.length-1;ext[i]=(ext[i]||0)+15;$('doneB').classList.remove('hide');
+ if(!run){run=true;last=performance.now();wake();raf=requestAnimationFrame(tick)}draw()}
 
 /* 편집 */
 function stepRow(s={t:'',d:20,w:'',n:''}){const k=kindOf(s);
@@ -482,8 +499,8 @@ $('saved').addEventListener('click',e=>{if(e.target.id!=='resetAmt')return;const
 $('cof').addEventListener('change',e=>{st.c=Math.max(5,+e.target.value||st.c);keepAmt();renderDetail()});
 $('rat').addEventListener('change',e=>{st.r=Math.max(5,+e.target.value||st.r);keepAmt();renderDetail()});
 $('startBtn').addEventListener('click',startBrew);
-$('playB').addEventListener('click',play);$('skipB').addEventListener('click',skip);
-$('resetB').addEventListener('click',()=>{run=false;cancelAnimationFrame(raf);relWake();el=0;beeped={};draw()});
+$('playB').addEventListener('click',play);$('doneB').addEventListener('click',finishNow);$('extB').addEventListener('click',extend);$('skipB').addEventListener('click',skip);
+$('resetB').addEventListener('click',()=>{run=false;cancelAnimationFrame(raf);relWake();el=0;beeped={};ext={};draw()});
 $('newBtn').addEventListener('click',()=>openEdit());
 $('tCoffee').addEventListener('click',()=>{st.filter='';renderHome();show('home')});
 $('snd').checked=pref.snd!==false;$('snd').addEventListener('change',e=>{pref.snd=e.target.checked;savePref()});
