@@ -92,7 +92,17 @@ header button{background:transparent;color:#f6ece3;border-color:#ffffff40}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}
 .chips button{flex:none;border-radius:999px;font-size:14px;min-height:40px}
 .chips button[aria-pressed=true]{background:var(--roast2);color:#fff;border-color:var(--roast2)}
-.list{display:grid;gap:12px;padding:12px 16px 32px}
+.list{display:grid;gap:10px;padding:12px 16px 32px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:16px}
+.mt{display:flex;flex-direction:column;align-items:center;gap:4px;height:auto;padding:12px 8px 14px;border:0;border-radius:18px;background:var(--roast2);color:#fff}
+.mt svg{width:92px;height:92px}
+.mt b{font:400 21px "Do Hyeon",sans-serif}
+.mt span{font-size:12px;color:#ecd9c8}
+.mt.gold{background:#8a5a00}.mt.mine{background:transparent;border:2px dashed var(--roast2);color:var(--ink)}.mt.mine span{color:var(--mute)}
+.rr{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;height:auto;width:100%;background:var(--roast2);color:#fff;border:0;border-radius:14px}
+.rr div{flex:1}.rr b{display:block;font-size:17px}.rr small{color:#ecd9c8;font-size:13px}
+.rr time{font:400 20px "Do Hyeon";font-variant-numeric:tabular-nums}
+.rr .tag{background:#ffffff26;color:#fff}.rr .tag.gold{background:#f0c35a;color:#3b2416}
 .rc{display:flex;gap:14px;align-items:center;text-align:left;padding:14px;height:auto;width:100%;background:var(--card)}
 .rc svg{flex:none;width:52px;height:52px}
 .rc b{display:block;font-size:17px}
@@ -124,7 +134,7 @@ header button{background:transparent;color:#f6ece3;border-color:#ffffff40}
   </div>
 </section>
 <section id="home" class="hide">
-  <div class="chips" id="chips" role="toolbar" aria-label="추출 방식"></div>
+  <div class="mgrid" id="mgrid"></div>
   <div class="list" id="list"></div>
 </section>
 
@@ -139,6 +149,12 @@ header button{background:transparent;color:#f6ece3;border-color:#ffffff40}
 .step input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;text-align:center;background:transparent;font-weight:800}
 .total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
 .total b{font-size:28px;font-family:"Do Hyeon";font-weight:400;color:var(--water)}
+.saved{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);min-height:0}
+.saved button{min-height:36px;font-size:13px;padding:0 12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;white-space:pre-wrap}
+ol.steps li{grid-template-columns:34px minmax(0,1fr) auto!important}
+ol.steps svg{width:30px;height:30px}
+ol.steps .du{display:block;text-align:right;color:var(--mute);font-size:12px;font-weight:400}
 ol.steps{list-style:none;padding:0;margin:18px 0;display:grid;gap:8px}
 ol.steps li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 ol.steps .tm{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
@@ -155,7 +171,9 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
     <div><label for="cof">원두 (g)</label><div class="step"><button data-a="cof" data-d="-1" aria-label="원두 줄이기">−</button><input id="cof" type="number" inputmode="decimal" min="5" max="100" step="0.5"><button data-a="cof" data-d="1" aria-label="원두 늘리기">+</button></div></div>
     <div><label for="rat">비율 (1 : x)</label><div class="step"><button data-a="rat" data-d="-0.5" aria-label="비율 낮추기">−</button><input id="rat" type="number" inputmode="decimal" min="5" max="25" step="0.5"><button data-a="rat" data-d="0.5" aria-label="비율 높이기">+</button></div></div>
     <div class="total"><span>총 물 양</span><b id="dwater"></b></div>
+    <div class="saved" id="saved"></div>
   </div>
+  <div class="note hide" id="dnote"></div>
   <ol class="steps" id="dsteps"></ol>
   <p class="src" id="dsrc"></p>
   <div class="bar"><button id="editBtn" class="hide">수정</button><button id="delBtn" class="hide">삭제</button><button class="pri" id="startBtn">추출 시작</button></div>
@@ -175,8 +193,17 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
 .drip{animation:drip .8s cubic-bezier(.5,0,1,1) infinite}
 @keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
 @keyframes fall{to{stroke-dashoffset:-16}}
-.pourg{font:400 20px "Do Hyeon";color:var(--water);min-height:24px;margin-top:2px}
-.clock{font:400 56px/1 "Do Hyeon";font-variant-numeric:tabular-nums;margin-top:6px}
+.scd{font:400 64px/1 "Do Hyeon";font-variant-numeric:tabular-nums;margin-top:4px}
+.scd.hot{color:#d93a2b}
+.act{font:400 34px/1.1 "Do Hyeon";color:var(--water);margin:4px 0 2px}
+.gauge{display:flex;align-items:center;justify-content:center;gap:10px;font:400 24px "Do Hyeon";margin-top:4px}
+.gauge #gnow{color:var(--water);min-width:3ch;text-align:right}.gauge #gtgt{color:var(--mute);min-width:4ch;text-align:left}
+.gbar{width:min(52vw,220px);height:14px;border-radius:8px;background:var(--waterSoft);overflow:hidden}
+.gbar i{display:block;height:100%;width:0;background:var(--water);border-radius:8px;transition:width .2s linear}
+.tline{color:var(--mute);font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums}
+.tip{margin:10px 0 6px;font-size:16px;font-style:italic;min-height:1.5em}
+.nxc{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--roast2);color:#fff;border-radius:14px;padding:12px 14px}
+.nxc small{display:block;color:#ecd9c8;font-size:12px}.nxc b{font-size:17px}.nxc time{font:400 20px "Do Hyeon"}
 .cur{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0 10px;text-align:left}
 .cur h2{font-size:28px;display:flex;justify-content:space-between;gap:8px}
 .cur h2 span{color:var(--water)}
@@ -190,6 +217,8 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
 .done h2{font-size:40px;margin-bottom:8px}
 </style>
 <section id="brew" class="hide">
+  <div class="scd" id="scd">0:00</div>
+  <div class="act" id="cl"></div>
   <div class="dial">
     <svg viewBox="0 0 200 200" aria-hidden="true">
       <circle cx="100" cy="100" r="92" fill="none" stroke="var(--line)" stroke-width="8"/>
@@ -198,10 +227,10 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
       <line id="stream" class="stream" x1="100" y1="22" x2="100" y2="60" stroke="var(--water)" stroke-width="4" stroke-dasharray="8 8" opacity="0"/>
     </svg>
   </div>
-  <div class="pourg" id="pour"></div>
-  <div class="clock" id="clock">0:00</div>
-  <div class="cur"><h2><b id="cl"></b><span id="cg"></span></h2><p id="cn"></p><div class="cd" id="cd"></div></div>
-  <div class="nx" id="nx"></div>
+  <div class="gauge" id="gauge"><span id="gnow">0</span><div class="gbar"><i id="gfill"></i></div><span id="gtgt"></span></div>
+  <div class="tline" id="clock"></div>
+  <p class="tip" id="cn"></p>
+  <div class="nxc" id="nx"></div>
   <div class="ctrl"><button id="resetB">처음부터</button><button class="pri" id="playB">시작</button><button id="skipB">다음 단계</button></div>
   <label style="display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px;font-size:14px;color:var(--mute)"><input type="checkbox" id="snd" checked style="width:20px;height:20px"> 소리 알림</label>
 </section>
@@ -212,8 +241,12 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
 #edit label{font-size:13px;color:var(--mute)}
 #edit input,#edit select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);width:100%}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.es{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-bottom:6px;align-items:end}
-.es button{padding:0}
+.es{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr);gap:8px;margin-bottom:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.es>div{display:grid;gap:3px}
+.es .row3{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto auto;gap:6px;align-items:end}
+.es .full{grid-column:1/-1}
+.es button{padding:0;width:44px}
+#edit textarea{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);width:100%;font-size:16px;resize:vertical}
 .hint{font-size:13px;color:var(--mute);margin:4px 0 12px}
 #err{color:#c0392b;font-size:14px;min-height:1.4em}
 </style>
@@ -226,8 +259,9 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
     <div class="f"><label for="eWater">총 물 (g)</label><input id="eWater" type="number" inputmode="decimal" value="250"></div>
   </div>
   <div class="f"><label for="eGrind">분쇄도</label><input id="eGrind" placeholder="예: 중간~가늘게" value="중간"></div>
+  <div class="f"><label for="eNote">노트</label><textarea id="eNote" rows="3" maxlength="500" placeholder="원두, 맛 메모, 참고 영상 주소 등"></textarea></div>
   <h3 style="font-size:22px;margin:8px 0">단계</h3>
-  <p class="hint">각 단계의 시간(초)과 그 단계가 끝날 때까지 누적으로 부을 물(g)을 적어요. 붓지 않는 단계는 물을 비워 두세요.</p>
+  <p class="hint">단계 종류를 고르고 시간(초)을 적어요. 붓기 단계는 그 단계가 끝날 때까지 누적으로 부을 물(g)도 적어요. 화살표로 순서를 바꿀 수 있어요.</p>
   <div id="eSteps"></div>
   <button id="addStep" style="width:100%;margin:6px 0 14px">+ 단계 추가</button>
   <div id="err" role="alert"></div>
@@ -250,9 +284,12 @@ const BASE=[
 {id:'wbrc-2021-winton',m:'v60',champ:'2021',name:'5회 붓기',by:'Matt Winton',url:'https://honestcoffeeguide.com/brew-recipes/matt-winton-v60-five-pour/',yt:'Matt Winton World Brewers Cup 2021 final',c:20,water:300,temp:'93',grind:'굵게',steps:[S('1차 붓기',30,60,'가운데 먼저, 그다음 가장자리'),S('2차 붓기',40,120),S('3차 붓기',30,180,'앞의 물이 빠지는 동안'),S('4차 붓기',35,240),S('5차 붓기',75,300,'3:30쯤 다 빠지면 드리퍼를 빼요')]},
 {id:'wbrc-2018-fukahori',m:'other',champ:'2018',name:'침출-투과-침출',by:'Emi Fukahori',url:'https://www.homegrounds.co/coffee-brew-timer/',yt:'Emi Fukahori World Brewers Cup 2018 final',c:17,water:220,temp:'80 → 95 → 80',grind:'굵게',gear:'Gina 드리퍼 (밸브 있는 침출식)',steps:[S('닫고 붓기 (80℃)',45,50,'80℃ 물로 담가 두기'),S('열고 붓기 (95℃)',60,150,'밸브 열고 약 1분 동안'),S('닫고 붓기 (80℃)',45,220,'다시 닫고 담가 두기'),S('열고 내리기',25,null,'2:55쯤 마무리')]},
 {id:'wbrc-2017-wang',m:'v60',champ:'2017',name:'2회 붓기',by:'Chad Wang',url:'https://www.baristamagazine.com/world-brewers-2017-recipe/',yt:'Chad Wang World Brewers Cup 2017 final',c:15,water:250,temp:'93',grind:'가늘게 (약 400µm)',steps:[S('뜸 들이기',30,30,'나선형으로 30g'),S('가운데 붓기',45,250,'가운데로 40~45초 동안 250g까지'),S('드로다운',55,null,'2:00~2:15에 끝나요')]},
-{id:'kasuya-46',m:'v60',champ:'2016',name:'4:6 메소드',by:'Tetsu Kasuya',url:'https://kurasu.kyoto/blogs/kurasu-journal/2016-world-brewers-cup-champion-tetsu-kasuya',yt:'Tetsu Kasuya World Brewers Cup 2016 final',c:20,water:300,temp:'92',grind:'굵게',steps:[S('1차 붓기',45,50,'첫 두 번의 붓기가 단맛과 산미를 정해요'),S('2차 붓기',45,120),S('3차 붓기',40,180,'나머지 세 번은 농도를 정해요'),S('4차 붓기',30,240),S('5차 붓기',50,300,'3:30에 드리퍼를 빼요')]},
+{id:'kasuya-46',m:'v60',champ:'2016',name:'4:6 단맛·균형',by:'Tetsu Kasuya',url:'https://kurasu.kyoto/blogs/kurasu-journal/2016-world-brewers-cup-champion-tetsu-kasuya',yt:'Tetsu Kasuya World Brewers Cup 2016 final',c:20,water:300,temp:'92',grind:'굵게',steps:[S('1차 붓기',45,50,'첫 두 번의 붓기가 단맛과 산미를 정해요'),S('2차 붓기',45,120),S('3차 붓기',40,180,'나머지 세 번은 농도를 정해요'),S('4차 붓기',30,240),S('5차 붓기',50,300,'3:30에 드리퍼를 빼요')]},
 {id:'rao-v60',m:'v60',name:'V60 라오 스핀',by:'Scott Rao',url:'https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-scott-rao',yt:'Scott Rao V60 Rao spin',c:20,water:330,temp:'97',grind:'중간~가늘게',gear:'플라스틱 V60 (열 보존용)',steps:[S('뜸 + 강하게 스핀',40,60,'가루 가운데를 손가락으로 오목하게 판 뒤 60g, 바로 드리퍼를 세게 돌려요'),S('2차 붓기',30,200),S('살짝 스핀',5,null,'1초 미만, 골에 물이 찰 정도만'),S('70% 빠질 때까지',45,null,'시간은 대략이에요. 물이 70% 빠지면 다음으로'),S('3차 붓기',30,330),S('스핀 + 드로다운',105,null,'살짝 돌려 바닥을 평평하게, 4:00~4:30에 끝나요')]},
 {id:'perger-v60',m:'v60',name:'V60 (2012 우승자 방식)',by:'Matt Perger',url:'https://longshortlondon.com/matt-perger-the-v60-pour-over-method/',yt:'Matt Perger V60 method',c:12,water:200,temp:'97',grind:'중간~가늘게 (고운 소금 정도)',steps:[S('뜸 + 젓기',30,50,'50g 붓고 잘 저어요'),S('2차 붓기',30,100,'50g 더'),S('3차 붓기',80,200,'100g 더 붓고 2:20쯤 끝나요')]},
+{id:'kasuya-46-bright',m:'v60',name:'4:6 산미·진하게',by:'Tetsu Kasuya',url:'https://honestcoffeeguide.com/brew-recipes/tetsu-kasuya-4-6-method/',yt:'Tetsu Kasuya 4:6 method',c:20,water:300,temp:'92',grind:'굵게',steps:[S('1차 붓기',45,80,'첫 붓기를 많이 하면 산미가 살아나요'),S('2차 붓기',45,120,'여기까지가 전체의 40%'),S('3차 붓기',30,165,'나머지 60%를 네 번에 나누면 진해져요'),S('4차 붓기',30,210),S('5차 붓기',30,255),S('6차 붓기',30,300,'3:30에 드리퍼를 빼요')]},
+{id:'hoff-ultimate',m:'v60',name:'Ultimate V60 (2인분)',by:'James Hoffmann',url:'https://www.hario-usa.com/blogs/recipes-and-more-from-friends/james-hoffmann-uitimate-v60-technique',yt:'James Hoffmann Ultimate V60 technique',c:30,water:500,temp:'100',grind:'중간~가늘게',steps:[S('뜸 + 돌리기',45,60,'가운데를 오목하게 판 뒤 60g, 드리퍼를 돌려 골고루 적셔요'),S('2차 붓기',30,300,'1:15까지 300g, 원을 그리며'),S('3차 붓기',30,500,'1:45까지 500g, 천천히'),S('젓고 돌리기',10,null,'스푼으로 한 바퀴씩 젓고 살짝 돌려요'),S('드로다운',95,null,'3:30쯤 다 빠져요')]},
+{id:'hoff-iced',m:'iced',name:'아이스 V60 (65g/L 비율)',by:'James Hoffmann',url:'https://andersbandt.github.io/recipes/Iced_Filter_Coffee.html',yt:'James Hoffmann how to make iced filter coffee',c:32.5,water:300,ice:200,temp:'100',grind:'평소보다 조금 가늘게',steps:[S('뜸 + 돌리기',45,65,'서버에 얼음 200g을 먼저 담아요'),S('2차 붓기',30,180),S('3차 붓기',30,300),S('돌리고 내리기',75,null,'살짝 돌려 바닥을 평평하게'),S('섞기',10,null,'서버를 돌려 얼음을 녹여요')]},
 {id:'v60-iced',m:'iced',name:'아이스 V60 (급랭식)',by:'기본 레시피',c:20,water:160,ice:120,temp:'95',grind:'중간~가늘게',steps:[S('뜸 들이기',40,40,'서버에 얼음을 먼저 담아 두세요'),S('1차 붓기',20,100),S('잠시 대기',10,null),S('2차 붓기',20,160),S('드로다운',60,null),S('섞기',10,null,'서버를 돌려 얼음과 잘 섞어요')]},
 {id:'switch',m:'switch',name:'스위치 침출+투과',by:'기본 레시피',c:15,water:240,temp:'94',grind:'중간',steps:[S('밸브 닫고 붓기',20,240,'물을 한 번에 모두'),S('침출',100,null,'그대로 두세요'),S('밸브 열기',60,null,'다 빠질 때까지 기다려요')]},
 {id:'kalita',m:'kalita',name:'칼리타 웨이브 기본',by:'기본 레시피',c:20,water:320,temp:'93',grind:'중간',steps:[S('뜸 들이기',40,50),S('1차 붓기',20,120,'가운데 위주로 천천히'),S('잠시 대기',10,null),S('2차 붓기',20,200),S('잠시 대기',10,null),S('3차 붓기',15,260),S('잠시 대기',10,null),S('4차 붓기',15,320),S('드로다운',70,null)]},
@@ -267,43 +304,71 @@ const BASE=[
 const KEY='tteum-custom-v1';
 let custom=[];try{custom=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const all=()=>[...custom,...BASE];
+const PK='steptimer-pref-v1';
+let pref={rc:{},snd:true};try{pref=Object.assign(pref,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
+const savePref=()=>{try{localStorage.setItem(PK,JSON.stringify(pref))}catch(e){}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const rnd=x=>Math.round(x);
-let st={view:'home',filter:'all',id:null,c:15,r:16.7,editId:null};
+let st={view:'home',filter:'',id:null,c:15,r:16.7,editId:null};
 
 function icon(m){const col=m==='iced'?'var(--water)':'var(--roast2)';
  const shapes={french:'<rect x="14" y="12" width="24" height="30" rx="3"/><line x1="26" y1="6" x2="26" y2="20"/>',aero:'<rect x="17" y="8" width="18" height="30" rx="2"/><line x1="14" y1="42" x2="38" y2="42"/>',chemex:'<path d="M14 8h24l-9 18 9 18H14l9-18z"/>',dripbag:'<rect x="15" y="10" width="22" height="26" rx="2"/><path d="M11 16l4 4M41 16l-4 4"/>'};
  return `<svg viewBox="0 0 52 52" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"><circle cx="26" cy="26" r="25" fill="var(--waterSoft)" stroke="none"/>${shapes[m]||'<path d="M12 16h28l-10 18h-8z"/><line x1="18" y1="40" x2="34" y2="40"/>'}</svg>`}
 
 function show(v){st.view=v;for(const s of['hub','home','detail','brew','edit'])$(s).classList.toggle('hide',s!==v);
- $('back').classList.toggle('hide',v==='hub');$('newBtn').classList.toggle('hide',v!=='home');
+ $('back').classList.toggle('hide',v==='hub');$('newBtn').classList.toggle('hide',!(v==='home'&&(st.filter===''||st.filter==='mine')));
  if(v==='hub'){$('htitle').textContent='StepTimer';$('hsub').textContent='무엇을 만들까요?'}
- if(v==='home'){$('htitle').textContent='Coffee';$('hsub').textContent='레시피를 고르면 단계마다 타이머와 소리로 안내해 드려요'}
+ if(v==='home'){$('htitle').textContent=st.filter?FT(st.filter):'Coffee';$('hsub').textContent=st.filter?'레시피를 고르면 단계마다 안내해 드려요':'추출 도구를 골라 주세요'}
  scrollTo(0,0);snap()}
 
-function renderHome(){
- const ms=['all','champ','mine',...Object.keys(M)];
- $('chips').innerHTML=ms.map(m=>`<button data-f="${m}" aria-pressed="${st.filter===m}">${m==='all'?'전체':m==='mine'?'내 레시피':m==='champ'?'대회 우승':M[m]}</button>`).join('');
- const rs=all().filter(r=>st.filter==='all'||(st.filter==='mine'?r.mine:st.filter==='champ'?r.champ:r.m===st.filter));
- $('list').innerHTML=rs.length?rs.map(r=>`<button class="rc" data-id="${esc(r.id)}">${icon(r.m)}<div><b>${esc(r.name)}${r.mine?'<span class="tag">내 레시피</span>':''}${r.champ?`<span class="tag gold">${esc(r.champ)} 우승</span>`:''}</b><span>${esc(M[r.m]||r.m)} · ${esc(r.by)} · ${r.c}g / ${r.water}g · 약 ${fmt(tot(r))}</span></div></button>`).join(''):'<p style="color:var(--mute);text-align:center;padding:30px">아직 만든 레시피가 없어요. 위의 ‘+ 내 레시피’로 만들어 보세요.</p>'}
+const FT=f=>f==='champ'?'대회 우승 레시피':f==='mine'?'내 레시피':(M[f]||f);
+const ORDER=['v60','kalita','origami','bluebottle','chemex','switch','aero','french','dripbag','iced','other'];
+function mini(m){const d=DEV[devOf(m)];const w=v=>v.replaceAll('var(--ink)','#fff').replaceAll('var(--roast2)','#fff').replaceAll('var(--water)','#bfe0ff').replaceAll('var(--mute)','#ecd9c8').replace(/class="drip"/g,'');
+ return `<svg viewBox="20 10 160 180" aria-hidden="true">${w(`<path d="${d.body}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>`+d.extra(true))}</svg>`}
+function renderHome(){const L=all();
+ $('mgrid').classList.toggle('hide',!!st.filter);$('list').classList.toggle('hide',!st.filter);
+ if(!st.filter){
+  const tiles=ORDER.filter(m=>L.some(r=>r.m===m)).map(m=>`<button class="mt" data-f="${m}">${mini(m)}<b>${esc(M[m])}</b><span>레시피 ${L.filter(r=>r.m===m).length}개</span></button>`);
+  tiles.unshift(`<button class="mt gold" data-f="champ"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M16 10h20v10a10 10 0 0 1-20 0z"/><path d="M16 13h-6q0 9 7 9M36 13h6q0 9-7 9M26 30v8M18 42h16"/></svg><b>대회 우승</b><span>레시피 ${L.filter(r=>r.champ).length}개</span></button>`);
+  tiles.push(`<button class="mt mine" data-f="mine"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="var(--roast2)" stroke-width="3" stroke-linecap="round"><path d="M10 16h32M10 26h32M10 36h32"/><circle cx="18" cy="16" r="4" fill="var(--bg)"/><circle cx="32" cy="26" r="4" fill="var(--bg)"/><circle cx="22" cy="36" r="4" fill="var(--bg)"/></svg><b>내 레시피</b><span>${custom.length?`레시피 ${custom.length}개`:'직접 만들기'}</span></button>`);
+  $('mgrid').innerHTML=tiles.join('');return}
+ const f=st.filter,rs=L.filter(r=>f==='mine'?r.mine:f==='champ'?r.champ:r.m===f).sort((x,y)=>f==='champ'?(+y.champ)-(+x.champ):0);
+ $('list').innerHTML=rs.length?rs.map(r=>`<button class="rr" data-id="${esc(r.id)}"><div><b>${esc(r.name)}${r.champ?`<span class="tag gold">${esc(r.champ)} 우승</span>`:''}</b><small>${esc(r.by)} · ${r.c}g / ${r.water}g${f==='champ'||f==='mine'?' · '+esc(M[r.m]||r.m):''}</small></div><time>${fmt(tot(r))}</time></button>`).join(''):'<p style="color:var(--mute);text-align:center;padding:30px">아직 만든 레시피가 없어요. 위의 ‘+ 내 레시피’로 만들어 보세요.</p>'}
 const tot=r=>r.steps.reduce((a,s)=>a+s.d,0);
 const cur=()=>all().find(r=>r.id===st.id);
 const scale=()=>{const r=cur();return st.c*st.r/r.water};
 
 function openDetail(id,keep){st.id=id;const r=cur();if(!r)return show('home');
- if(!keep){st.c=r.c;st.r=r.water/r.c}
+ if(!keep){const p=pref.rc[r.id];st.c=p?.c??r.c;st.r=p?.r??r.water/r.c}
  $('htitle').textContent=r.name;$('hsub').textContent=`${M[r.m]||r.m} · ${r.by}`;
  $('editBtn').classList.toggle('hide',!r.mine);$('delBtn').classList.toggle('hide',!r.mine);
  renderDetail();show('detail')}
+const toF=c=>Math.round(c*9/5+32);
+const tempTxt=t=>{const t2=String(t??'');return /\d/.test(t2)?`${t2}℃ / ${t2.replace(/\d+(\.\d+)?/g,n=>toF(+n))}℉`:t2};
+const KIND={pour:'붓기',wait:'대기',swirl:'돌리기',stir:'젓기',press:'누르기',drain:'드로다운',other:'기타'};
+function kindOf(s){if(s.k)return s.k;const a=actOf(s),t=s.t;if(a.press)return'press';if(s.w!=null)return'pour';if(/젓/.test(t))return'stir';if(a.swirl)return'swirl';if(/드로다운|내리기|열기|빼기|따르기|마무리/.test(t))return'drain';return a.wait?'wait':'other'}
+function sIcon(k){const c='var(--roast2)',w='var(--water)';const p={
+ pour:`<path d="M6 14h14v10a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z" fill="${c}"/><path d="M20 16q6-1 7-6" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M27 12v12" stroke="${w}" stroke-width="2.5" stroke-dasharray="3 3"/><rect x="10" y="10" width="6" height="4" rx="1" fill="${c}"/>`,
+ wait:`<path d="M9 5h14M9 27h14M11 5q0 8 5 11q5-3 5-11M11 27q0-8 5-11q5 3 5 11" stroke="${c}" stroke-width="2.5" fill="none"/>`,
+ swirl:`<path d="M16 6a10 10 0 1 1-9.5 7" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M4 9l3 5 5-3" stroke="${c}" stroke-width="2.5" fill="none"/>`,
+ stir:`<path d="M22 4L12 22" stroke="${c}" stroke-width="3"/><ellipse cx="11" cy="24" rx="4" ry="3" fill="${c}"/><path d="M5 28h22" stroke="${w}" stroke-width="2.5"/>`,
+ press:`<path d="M16 3v14M8 17h16" stroke="${c}" stroke-width="3"/><rect x="7" y="13" width="18" height="16" rx="2" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M16 19v6M13 22l3 3 3-3" stroke="${w}" stroke-width="2"/>`,
+ drain:`<path d="M5 6h22l-8 12h-6z" stroke="${c}" stroke-width="2.5" fill="none"/><circle cx="16" cy="24" r="2.5" fill="${c}"/><circle cx="16" cy="30" r="1.8" fill="${c}" opacity=".6"/>`,
+ other:`<circle cx="16" cy="16" r="10" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M16 10v7l4 3" stroke="${c}" stroke-width="2.5" fill="none"/>`};
+ return `<svg viewBox="0 0 32 32" aria-hidden="true">${p[k]||p.other}</svg>`}
 function renderDetail(){const r=cur(),k=scale();
- $('cof').value=st.c;$('rat').value=+st.r.toFixed(1);
+ $('cof').value=+st.c.toFixed(1);$('rat').value=+st.r.toFixed(1);
  const w=st.c*st.r;$('dwater').textContent=rnd(w)+'g'+(r.ice?` + 얼음 ${rnd(r.ice*k)}g`:'');
- $('dmeta').innerHTML=[r.champ?`세계 브루어스컵 ${esc(r.champ)} 우승`:'',`물 온도 ${esc(r.temp)}℃`,`분쇄 ${esc(r.grind)}`,r.gear?esc(r.gear):'',`총 ${fmt(tot(r))}`].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
- let t=0;$('dsteps').innerHTML=r.steps.map(s=>{const h=`<li><span class="tm">${fmt(t)}</span><div>${esc(s.t)}${s.n?`<small>${esc(s.n)}</small>`:''}</div><span class="g">${s.w!=null?rnd(s.w*k)+'g까지':''}</span></li>`;t+=s.d;return h}).join('');
+ const changed=Math.abs(st.c-r.c)>.01||Math.abs(st.r-r.water/r.c)>.01;
+ $('saved').innerHTML=changed?`<span>바꾼 양을 이 레시피에 기억해 둘게요</span><button id="resetAmt">원래대로</button>`:'';
+ $('dmeta').innerHTML=[r.champ?`세계 브루어스컵 ${esc(r.champ)} 우승`:'',`비율 1:${(+st.r).toFixed(1)}`,`분쇄 ${esc(r.grind)}`,`온도 ${esc(tempTxt(r.temp))}`,r.gear?esc(r.gear):'',`총 ${fmt(tot(r))}`].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+ $('dnote').classList.toggle('hide',!r.note);$('dnote').textContent=r.note?'노트: '+r.note:'';
+ let t=0;$('dsteps').innerHTML=r.steps.map(s=>{const h=`<li>${sIcon(kindOf(s))}<div>${esc(s.t)}${s.n?`<small>${esc(s.n)}</small>`:''}</div><span class="g">${s.w!=null?rnd(s.w*k)+'g까지':''}<span class="du">${fmt(t)} 시작 · ${fmt(s.d)}</span></span></li>`;t+=s.d;return h}).join('');
  $('dsrc').innerHTML=r.url?`레시피 출처: <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.by)}</a>${r.yt?` · <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.yt)}" target="_blank" rel="noopener">${r.champ?'대회 영상 보기':'유튜브 영상 보기'}</a><br>원두와 장비에 따라 시간이 달라질 수 있어요. 영상과 함께 참고하세요.`:' · 원작자 영상을 함께 참고하세요.'}`:r.mine?'직접 만든 레시피예요.':'일반적인 추출 비율로 만든 기본 레시피예요.';
  snap()}
+function keepAmt(){const r=cur();if(!r)return;const changed=Math.abs(st.c-r.c)>.01||Math.abs(st.r-r.water/r.c)>.01;if(changed)pref.rc[r.id]={c:st.c,r:st.r};else delete pref.rc[r.id];savePref()}
 
 /* 타이머 */
 let el=0,run=false,last=0,raf=0,beeped={},ac=null,wl=null;
@@ -312,22 +377,24 @@ function prevW(i){const r=cur();for(let j=i-1;j>=0;j--)if(r.steps[j].w!=null)ret
 function beep(f=880,d=.15){if(!$('snd').checked)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function startBrew(){el=0;run=false;beeped={};drawDev.k=null;show('brew');$('htitle').textContent=cur().name;$('hsub').textContent=`원두 ${st.c}g · 물 ${rnd(st.c*st.r)}g`;draw()}
 function draw(){const r=cur(),k=scale(),T=tot(r);const {i,a}=stepAt(el);
- $('clock').textContent=fmt(el)+' / '+fmt(T);
  $('ring').style.strokeDashoffset=578*(1-Math.min(1,el/T));
- if(i>=r.steps.length){$('devWrap').classList.remove('swirl');$('stream').setAttribute('opacity',0);$('cl').textContent='추출 완료';$('cg').textContent='';$('cn').textContent='맛있게 드세요. 다음엔 비율이나 분쇄도를 조금씩 바꿔 보세요.';$('cd').textContent='';$('nx').textContent='';$('playB').textContent='다시 하기';$('stream').setAttribute('opacity',0);$('pour').textContent='';lvl(1);return}
+ const total=rnd(st.c*st.r);
+ if(i>=r.steps.length){$('devWrap').classList.remove('swirl');$('stream').setAttribute('opacity',0);$('scd').textContent=fmt(T);$('scd').classList.remove('hot');$('cl').textContent='추출 완료';$('cn').textContent='맛있게 드세요. 다음엔 비율이나 분쇄도를 조금씩 바꿔 보세요.';$('nx').innerHTML='';$('gauge').classList.add('hide');$('clock').textContent=`총 시간 ${fmt(T)} · 물 ${total}g`;$('playB').textContent='다시 하기';lvl(1);return}
  const s=r.steps[i],p=(el-a)/s.d,pw=prevW(i);
- const target=s.w??pw, now=s.w!=null?pw+(s.w-pw)*Math.min(1,p):pw;
- $('cl').textContent=s.t;$('cg').textContent=s.w!=null?rnd(s.w*k)+'g까지':'';
+ const now=s.w!=null?pw+(s.w-pw)*Math.min(1,p):pw, left=a+s.d-el;
+ $('scd').textContent=fmt(Math.ceil(left-1e-6));$('scd').classList.toggle('hot',run&&left<=3.05);
+ $('cl').textContent=s.t;
  $('cn').textContent=s.n||(s.w!=null?'천천히 원을 그리며 부어 주세요':'기다려 주세요');
- $('cd').textContent='남은 시간 '+fmt(a+s.d-el);
- const n=r.steps[i+1];$('nx').textContent=n?`다음: ${n.t}${n.w!=null?' · '+rnd(n.w*k)+'g까지':''}`:'다음: 완료';
+ $('gauge').classList.remove('hide');$('gnow').textContent=rnd(now*k);
+ const tg=s.w!=null?s.w:Math.max(pw,1);$('gtgt').textContent=s.w!=null?rnd(s.w*k)+'g':'';if(s.w==null)$('gnow').textContent='물 '+rnd(now*k)+'g';$('gfill').style.width=Math.min(100,now/tg*100)+'%';
+ $('clock').textContent=`총 시간 ${fmt(el)} / ${fmt(T)} · 물 ${rnd(now*k)} / ${total}g`;
+ const n=r.steps[i+1];$('nx').innerHTML=n?`<div><small>다음 단계</small><b>${esc(n.t)}${n.w!=null?' · '+rnd(n.w*k)+'g까지':''}</b></div><time>${fmt(n.d)}</time>`:`<div><small>다음 단계</small><b>완료</b></div>`;
  const ac=actOf(s),d=DEV[devOf(r.m)],pi=r.steps.findIndex(x=>actOf(x).press),span=d.bot-d.top-24;
  const plunge=d.press?(ac.press?Math.min(1,p)*span:(pi>=0&&i>pi?span:0)):0;
  const key=i+'|'+(ac.wait&&run)+'|'+ac.valve+'|'+Math.round(plunge);
  if(drawDev.k!==key){drawDev.k=key;drawDev({wait:ac.wait&&run,valve:ac.valve,plunge})}
  $('devWrap').classList.toggle('swirl',ac.swirl&&run);
  $('stream').setAttribute('opacity',s.w!=null&&run?1:0);
- $('pour').textContent='부은 물 '+rnd(now*k)+'g';
  const maxW=Math.max(...r.steps.map(x=>x.w||0))||1;lvl(now/maxW);
  $('playB').textContent=run?'일시정지':(el>0?'계속':'시작')}
 /* 도구별 그림: body=물이 차는 영역, top/bot=물 높이 범위, sy=물줄기 끝 */
@@ -357,7 +424,7 @@ function drawDev(state){const d=DEV[devOf(cur().m)];curDev=d;
   ${bubbles}${ln(d.body)}${d.extra(state.valve)}${ph}`;
  $('stream').setAttribute('y2',d.sy);
 }
-function actOf(s){const t=s.t+' '+(s.n||'');return{swirl:/스핀|돌리|스월|섞기|젓기|크러스트/.test(t),press:/누르기|플런저/.test(t),wait:s.w==null&&!/누르기|따르기|빼기|걸기|드로다운|내리기|열기/.test(t),valve:!/닫/.test(s.t)}}
+function actOf(s){const t=s.t+' '+(s.n||'');if(s.k)return{swirl:s.k==='swirl'||s.k==='stir',press:s.k==='press',wait:s.k==='wait',valve:!/닫/.test(s.t)};return{swirl:/스핀|돌리|스월|섞기|젓기|크러스트/.test(t),press:/누르기|플런저/.test(t),wait:s.w==null&&!/누르기|따르기|빼기|걸기|드로다운|내리기|열기/.test(t),valve:!/닫/.test(s.t)}}
 function lvl(f){if(!curDev)return;const h=(curDev.bot-curDev.top)*Math.min(1,f);$('lvl').setAttribute('y',curDev.bot-h);$('lvl').setAttribute('height',h)}
 function tick(ts){if(!run)return;el+=(ts-last)/1000;last=ts;const r=cur(),T=tot(r);
  const {i,a}=stepAt(el);if(i<r.steps.length){const left=a+r.steps[i].d-el;
@@ -373,33 +440,43 @@ function play(){const T=tot(cur());if(el>=T){el=0;beeped={}}
 function skip(){const r=cur();const {i,a}=stepAt(el);if(i>=r.steps.length)return;el=a+r.steps[i].d;beeped['s'+(i+1)]=1;if(el>=tot(r)){run=false;relWake()}else beep(990,.2);last=performance.now();draw()}
 
 /* 편집 */
-function stepRow(s={t:'',d:20,w:''}){return `<div class="es"><div><label>단계 이름</label><input class="st" value="${esc(s.t)}" placeholder="예: 1차 붓기"></div><div><label>초</label><input class="sd" type="number" inputmode="numeric" min="4" value="${esc(s.d)}"></div><div><label>누적 물 g</label><input class="sw" type="number" inputmode="decimal" value="${esc(s.w??'')}"></div><button class="rm" aria-label="단계 삭제">✕</button></div>`}
+function stepRow(s={t:'',d:20,w:'',n:''}){const k=kindOf(s);
+ return `<div class="es"><div><label>종류</label><select class="sk">${Object.entries(KIND).map(([v,l])=>`<option value="${v}"${v===k?' selected':''}>${l}</option>`).join('')}</select></div>
+ <div><label>단계 이름</label><input class="st" value="${esc(s.t)}" placeholder="비우면 종류 이름"></div>
+ <div class="row3"><div><label>초</label><input class="sd" type="number" inputmode="numeric" min="4" value="${esc(s.d)}"></div><div><label>누적 물 g</label><input class="sw" type="number" inputmode="decimal" value="${esc(s.w??'')}"${k==='pour'?'':' disabled placeholder="붓기만"'}></div>
+ <button class="up" aria-label="위로">↑</button><button class="dn" aria-label="아래로">↓</button><button class="rm" aria-label="단계 삭제">✕</button></div>
+ <div class="full"><label>팁 (타이머에 표시)</label><input class="sn" value="${esc(s.n||'')}" placeholder="예: 원을 그리며 천천히"></div></div>`}
 function openEdit(id){st.editId=id||null;const r=id?all().find(x=>x.id===id):null;
  $('eMethod').innerHTML=Object.entries(M).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
- $('eName').value=r?.name||'';$('eMethod').value=r?.m||'v60';$('eTemp').value=r?.temp||93;$('eCof').value=r?.c||15;$('eWater').value=r?.water||250;$('eGrind').value=r?.grind||'중간';
- $('eSteps').innerHTML=(r?.steps||[S('뜸 들이기',40,40),S('1차 붓기',30,150),S('2차 붓기',30,250),S('드로다운',60,null)]).map(stepRow).join('');
+ $('eName').value=r?.name||'';$('eMethod').value=r?.m||(ORDER.includes(st.filter)?st.filter:'v60');$('eTemp').value=r?.temp||93;$('eCof').value=r?.c||15;$('eWater').value=r?.water||250;$('eGrind').value=r?.grind||'중간';$('eNote').value=r?.note||'';
+ $('eSteps').innerHTML=(r?.steps||[{t:'뜸 들이기',d:40,w:40,k:'pour',n:'골고루 적셔요'},{t:'대기',d:20,w:null,k:'wait'},{t:'2차 붓기',d:30,w:150,k:'pour'},{t:'3차 붓기',d:30,w:250,k:'pour'},{t:'드로다운',d:60,w:null,k:'drain'}]).map(stepRow).join('');
  $('err').textContent='';$('htitle').textContent=r?'레시피 수정':'새 레시피';$('hsub').textContent='단계와 시간을 자유롭게 정해 보세요';show('edit')}
-function save(){const steps=[...document.querySelectorAll('#eSteps .es')].map(e=>({t:e.querySelector('.st').value.trim()||'단계',d:Math.max(4,+e.querySelector('.sd').value||4),w:e.querySelector('.sw').value===''?null:+e.querySelector('.sw').value,n:''}));
+function save(){let err='';const steps=[...document.querySelectorAll('#eSteps .es')].map(e=>{const k=e.querySelector('.sk').value,wv=e.querySelector('.sw').value;
+  return{k,t:e.querySelector('.st').value.trim()||KIND[k],d:Math.max(4,Math.round(+e.querySelector('.sd').value||4)),w:k==='pour'&&wv!==''?+wv:null,n:e.querySelector('.sn').value.trim()}});
  const c=+$('eCof').value,water=+$('eWater').value,name=$('eName').value.trim();
  if(!name)return $('err').textContent='레시피 이름을 적어 주세요.';
  if(!(c>0&&water>0))return $('err').textContent='원두와 물 양을 확인해 주세요.';
  if(!steps.length)return $('err').textContent='단계를 하나 이상 넣어 주세요.';
- const r={id:st.editId||'my-'+Date.now(),mine:true,m:$('eMethod').value,name,by:'나',c,water,temp:$('eTemp').value,grind:$('eGrind').value,steps};
+ let lw=0;for(const x of steps){if(x.k==='pour'){if(x.w==null)err='붓기 단계에는 누적 물 양을 적어 주세요.';else if(x.w<lw)err='누적 물 양은 앞 단계보다 크거나 같아야 해요.';else lw=x.w}}
+ if(err)return $('err').textContent=err;
+ const r={id:st.editId||'my-'+Date.now(),mine:true,m:$('eMethod').value,name,by:'나',c,water,temp:$('eTemp').value,grind:$('eGrind').value,note:$('eNote').value.trim(),steps};
  custom=custom.filter(x=>x.id!==r.id);custom.unshift(r);try{localStorage.setItem(KEY,JSON.stringify(custom))}catch(e){}
- renderHome();openDetail(r.id)}
+ delete pref.rc[r.id];savePref();st.filter='mine';renderHome();openDetail(r.id)}
 
 /* 이벤트 */
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;st.filter=b.dataset.f;renderHome();snap()});
+$('mgrid').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;st.filter=b.dataset.f;renderHome();show('home')});
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openDetail(b.dataset.id)});
-$('back').addEventListener('click',()=>{if(st.view==='brew'){run=false;cancelAnimationFrame(raf);relWake();openDetail(st.id,true)}else if(st.view==='edit'&&st.editId)openDetail(st.editId);else if(st.view==='home')show('hub');else{renderHome();show('home')}});
-$('detail').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a==='cof'?'c':'r';st[k]=Math.max(k==='c'?5:5,+(st[k]+ +b.dataset.d).toFixed(1));renderDetail()});
-$('cof').addEventListener('change',e=>{st.c=Math.max(5,+e.target.value||st.c);renderDetail()});
-$('rat').addEventListener('change',e=>{st.r=Math.max(5,+e.target.value||st.r);renderDetail()});
+$('back').addEventListener('click',()=>{if(st.view==='brew'){run=false;cancelAnimationFrame(raf);relWake();openDetail(st.id,true)}else if(st.view==='edit'&&st.editId)openDetail(st.editId);else if(st.view==='home'){if(st.filter){st.filter='';renderHome();show('home')}else show('hub')}else{renderHome();show('home')}});
+$('detail').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a==='cof'?'c':'r';st[k]=Math.max(5,+(st[k]+ +b.dataset.d).toFixed(1));keepAmt();renderDetail()});
+$('saved').addEventListener('click',e=>{if(e.target.id!=='resetAmt')return;const r=cur();st.c=r.c;st.r=r.water/r.c;keepAmt();renderDetail()});
+$('cof').addEventListener('change',e=>{st.c=Math.max(5,+e.target.value||st.c);keepAmt();renderDetail()});
+$('rat').addEventListener('change',e=>{st.r=Math.max(5,+e.target.value||st.r);keepAmt();renderDetail()});
 $('startBtn').addEventListener('click',startBrew);
 $('playB').addEventListener('click',play);$('skipB').addEventListener('click',skip);
 $('resetB').addEventListener('click',()=>{run=false;cancelAnimationFrame(raf);relWake();el=0;beeped={};draw()});
 $('newBtn').addEventListener('click',()=>openEdit());
-$('tCoffee').addEventListener('click',()=>{renderHome();show('home')});
+$('tCoffee').addEventListener('click',()=>{st.filter='';renderHome();show('home')});
+$('snd').checked=pref.snd!==false;$('snd').addEventListener('change',e=>{pref.snd=e.target.checked;savePref()});
 // 공개 주소가 정해지면 여기에 넣어요. 비어 있으면 공유 카드를 숨겨요.
 const SHARE_URL='https://atc616-svg.github.io/steptimer/';
 if(!SHARE_URL)document.querySelector('.share')?.classList.add('hide');
@@ -409,14 +486,16 @@ $('shareBtn').addEventListener('click',async()=>{const m=$('shareMsg');
  catch(e){m.textContent='복사가 안 되면 이 주소를 길게 눌러 복사하세요: '+SHARE_URL}});
 $('editBtn').addEventListener('click',()=>openEdit(st.id));
 let delArm=0;$('delBtn').addEventListener('click',()=>{if(!delArm){delArm=1;$('delBtn').textContent='한 번 더 누르면 삭제';setTimeout(()=>{delArm=0;$('delBtn').textContent='삭제'},3000);return}
- custom=custom.filter(x=>x.id!==st.id);try{localStorage.setItem(KEY,JSON.stringify(custom))}catch(e){};delArm=0;$('delBtn').textContent='삭제';renderHome();show('home')});
-$('addStep').addEventListener('click',()=>$('eSteps').insertAdjacentHTML('beforeend',stepRow()));
-$('eSteps').addEventListener('click',e=>{if(e.target.closest('.rm'))e.target.closest('.es').remove()});
+ custom=custom.filter(x=>x.id!==st.id);try{localStorage.setItem(KEY,JSON.stringify(custom))}catch(e){};delArm=0;$('delBtn').textContent='삭제';delete pref.rc[st.id];savePref();renderHome();show('home')});
+$('addStep').addEventListener('click',()=>$('eSteps').insertAdjacentHTML('beforeend',stepRow({t:'',d:20,w:'',k:'pour',n:''})));
+$('eSteps').addEventListener('click',e=>{const row=e.target.closest('.es');if(!row)return;
+ if(e.target.closest('.rm'))row.remove();else if(e.target.closest('.up')&&row.previousElementSibling)row.parentNode.insertBefore(row,row.previousElementSibling);else if(e.target.closest('.dn')&&row.nextElementSibling)row.parentNode.insertBefore(row.nextElementSibling,row)});
+$('eSteps').addEventListener('change',e=>{if(!e.target.matches('.sk'))return;const sw=e.target.closest('.es').querySelector('.sw');const on=e.target.value==='pour';sw.disabled=!on;sw.placeholder=on?'':'붓기만';if(!on)sw.value=''});
 $('saveBtn').addEventListener('click',save);
 
 function snap(){window.claude?.hot?.snapshot?.(()=>({view:st.view==='brew'?'detail':st.view==='edit'?'home':st.view,filter:st.filter,id:st.id,c:st.c,r:st.r}))}
 function hideSplash(ms){const sp=$('splash');if(!sp)return;const go=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.addEventListener('click',go,{once:true});setTimeout(go,ms)}
-function start(d){d=d||{};hideSplash(d.view?0:(matchMedia('(prefers-reduced-motion: reduce)').matches?700:2400));st.filter=d.filter||'all';renderHome();if(d.view==='detail'&&d.id&&all().some(r=>r.id===d.id)){st.c=d.c;st.r=d.r;openDetail(d.id,true)}else show(d.view==='home'?'home':'hub')}
+function start(d){d=d||{};hideSplash(d.view?0:(matchMedia('(prefers-reduced-motion: reduce)').matches?700:2400));st.filter=d.filter||'';renderHome();if(d.view==='detail'&&d.id&&all().some(r=>r.id===d.id)){st.c=d.c;st.r=d.r;openDetail(d.id,true)}else show(d.view==='home'?'home':'hub')}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!self.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
