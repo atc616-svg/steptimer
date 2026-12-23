@@ -390,6 +390,54 @@ const WARE={
 const WARE_OF={'cn-oolong':['gaiwan','gongdaobei','strainer','cupcn','scale'],'cn-shou':['gaiwan','gongdaobei','strainer','cupcn','scale'],'cn-longjing':['glass','scale'],
  'kr-sejak':['dagwan','sukwoo','cupkr','chatak'],'kr-jiheo':['dagwan','sukwoo','cupkr','chatak'],'kr-hwangcha':['dagwan','sukwoo','cupkr'],
  'jp-sencha':['kyusu','yunomi','scale'],'jp-ureshino':['kyusu','yunomi','scale'],'jp-gyokuro':['kyusu','yuzamashi','yunomi','thermo'],'jp-matcha':['chawan','chasen','chashaku','furui'],'jp-hojicha':['kyusu','yunomi']};
+/* 커피 도구 */
+Object.assign(WARE,{
+ grinder:{n:'그라인더',h:'',r:'원두를 레시피의 분쇄도에 맞게 갈아요. 내리기 직전에 가는 게 향이 좋아요',a:'원두를 살 때 가게에 "핸드드립용"으로 갈아 달라고 해요',g:WG('<path d="M14 8h20v8H14z"/><path d="M16 16h16l-2 24H18z"/><path d="M34 11h8"/><circle cx="42" cy="11" r="2"/>')},
+ cscale:{n:'저울',h:'',r:'원두와 붓는 물 양을 재요. 서버 아래 두고 붓는 양을 보면서 내려요',a:'원두는 평평하게 1큰술에 약 5~7g, 물은 눈금 있는 계량컵으로 재요',g:WG('<rect x="8" y="22" width="32" height="16" rx="3"/><path d="M14 22v-4h20v4"/><path d="M20 30h8"/>')},
+ kettle:{n:'드립 주전자',h:'',r:'주둥이가 가늘어 물줄기 굵기와 위치를 조절할 수 있어요',a:'끓인 물을 주둥이 있는 계량컵에 옮겨 천천히 부어요',g:WG('<path d="M14 18h18v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/><path d="M32 22q8 0 10-12"/><path d="M18 18v-4h10v4"/>')},
+ cthermo:{n:'온도계',h:'',r:'레시피의 물 온도를 맞춰요. 온도 조절 주전자면 따로 필요 없어요',a:'끓인 물을 잠시 두면 온도가 내려가요. 온도가 낮은 레시피는 그릇에 한 번 옮겨 담아요',g:WG('<rect x="20" y="6" width="8" height="26" rx="4"/><circle cx="24" cy="36" r="6"/><path d="M24 16v20"/>')},
+ server:{n:'서버',h:'',r:'드리퍼 아래에서 내린 커피를 받아요',a:'머그잔이나 내열 유리 계량컵',g:WG('<path d="M14 14h20l-2 24H16z"/><path d="M34 18q6 0 6 8t-6 8"/>')},
+ v60:{n:'V60 드리퍼',h:'',r:'원뿔 모양에 큰 구멍 하나. 붓는 속도로 맛을 조절해요',a:'다른 원뿔형 드리퍼',g:WG('<path d="M8 12h32L28 32h-8z"/><path d="M18 36h12"/>')},
+ kalitaD:{n:'칼리타 웨이브',h:'',r:'바닥이 평평하고 구멍이 셋이라 고르게 내려가요',a:'바닥이 평평한 다른 드리퍼',g:WG('<path d="M8 12h32l-6 20H14z"/><path d="M12 16l3 14M36 16l-3 14"/>')},
+ origamiD:{n:'오리가미 드리퍼',h:'',r:'주름진 드리퍼. 원뿔 필터와 웨이브 필터 둘 다 쓸 수 있어요',a:'V60이나 칼리타 웨이브',g:WG('<path d="M8 12h32L28 32h-8z"/><path d="M13 12l9 20M19 12l5 20M29 12l-5 20M35 12l-9 20"/>')},
+ bbD:{n:'블루보틀 드리퍼',h:'',r:'바닥이 넓은 드리퍼. 전용 필터를 써요',a:'바닥이 평평한 드리퍼(칼리타 웨이브 등)',g:WG('<path d="M8 12h32l-5 20H13z"/><path d="M14 32h20"/>')},
+ chemexD:{n:'케멕스',h:'',r:'드리퍼와 서버가 한 몸인 유리 병',a:'원뿔형 드리퍼와 서버. 필터가 얇아 맛이 조금 달라져요',g:WG('<path d="M14 6h20L26 22l12 18H10l12-18z"/><path d="M20 20h8"/>')},
+ switchD:{n:'하리오 스위치',h:'',r:'바닥 밸브로 물을 가두었다가 내려요',a:'클레버 드리퍼처럼 밸브가 있는 침출식 드리퍼',g:WG('<path d="M8 10h32L28 28h-8z"/><rect x="16" y="28" width="16" height="8" rx="2"/><circle cx="36" cy="32" r="2.5"/>')},
+ ufo:{n:'UFO 드리퍼',h:'',r:'납작한 원뿔 드리퍼. 대회에선 스위치 받침 위에 올려 썼어요',a:'V60을 스위치 받침 위에 올려도 비슷하게 할 수 있어요',g:WG('<path d="M6 16h36L28 28h-8z"/><path d="M16 32h16"/>')},
+ otherD:{n:'대회용 드리퍼',h:'',r:'SOLO·OREA·Gina 등 레시피에 나온 드리퍼',a:'바닥이 평평한 드리퍼로도 비슷하게 따라 할 수 있어요',g:WG('<path d="M8 12h32l-6 20H14z"/><path d="M18 36h12"/>')},
+ filterCone:{n:'원뿔 종이 필터',h:'',r:'드리퍼 크기에 맞는 필터(01은 1~2인, 02는 1~4인)',a:'크기가 맞는 일반 종이 필터를 접는 선대로 접어 써요',g:WG('<path d="M10 12h28L26 36h-4z"/><path d="M24 12v24"/>')},
+ filterWave:{n:'웨이브 필터',h:'',r:'주름진 필터. 바닥이 평평한 드리퍼용',a:'원뿔 필터를 바닥이 평평하게 접어도 돼요',g:WG('<path d="M10 14h28l-5 20H15z"/><path d="M14 14l2 20M19 14l1 20M24 14v20M29 14l-1 20M34 14l-2 20"/>')},
+ filterChemex:{n:'케멕스 전용 필터',h:'',r:'두꺼운 필터. 세 겹으로 접힌 쪽을 주둥이 쪽에 놓아요',a:'원뿔 종이 필터 두 장을 겹쳐 써요',g:WG('<path d="M10 10h28L24 38z"/><path d="M17 10l7 28"/>')},
+ melodrip:{n:'멜로드립',h:'',r:'물줄기를 흩어 원두 층을 흔들지 않고 부어요',a:'주전자를 원두 가까이 낮게 들고 아주 천천히 부어요',g:WG('<path d="M24 6v14"/><circle cx="24" cy="26" r="8"/><path d="M18 36v4M24 36v6M30 36v4"/>')},
+ spoon:{n:'스푼',h:'',r:'원두를 젓거나 크러스트를 깰 때 써요',a:'티스푼이나 나무젓가락',g:WG('<ellipse cx="16" cy="14" rx="6" ry="8"/><path d="M20 20l18 20"/>')},
+ wdt:{n:'WDT 도구',h:'',r:'가는 바늘로 분쇄 원두의 덩어리를 풀고 평평하게 해요',a:'이쑤시개나 가는 꼬치로 살살 저어요',g:WG('<path d="M14 6v20M20 6v24M26 6v20M32 6v24"/><path d="M10 6h26"/>')},
+ aero:{n:'에어로프레스',h:'',r:'원통에 담가 우린 뒤 공기 압력으로 눌러 내려요',a:'프렌치프레스나 드리퍼 레시피로 대신해요',g:WG('<rect x="14" y="10" width="20" height="26" rx="2"/><path d="M10 36h28M24 4v10"/>')},
+ aeroFilter:{n:'에어로프레스 필터',h:'',r:'캡에 끼우는 작은 원형 종이 필터',a:'금속 필터도 돼요',g:WG('<circle cx="24" cy="24" r="14"/>')},
+ mug:{n:'머그잔',h:'',r:'튼튼한 머그. 에어로프레스는 누를 때 힘이 가해져요',a:'두꺼운 유리컵',g:WG('<path d="M12 14h20v20a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4z"/><path d="M32 18q8 0 8 8t-8 8"/>')},
+ french:{n:'프렌치프레스',h:'',r:'담가 우린 뒤 금속 망을 눌러 걸러요',a:'냄비에 우리고 고운 체로 걸러도 돼요',g:WG('<rect x="12" y="12" width="22" height="28" rx="2"/><path d="M23 4v24M14 28h18M34 18q6 0 6 8t-6 8"/>')},
+ dripbag:{n:'드립백',h:'',r:'컵에 걸어 바로 내리는 1회용 필터 봉투',a:'',g:WG('<rect x="14" y="8" width="20" height="22" rx="2"/><path d="M10 14l4 4M38 14l-4 4"/><path d="M14 34h20l-2 8H16z"/>')},
+ ice:{n:'얼음',h:'',r:'서버에 먼저 담아두고 뜨거운 커피를 바로 식혀요',a:'',g:WG('<rect x="10" y="18" width="12" height="12" rx="2"/><rect x="24" y="12" width="12" height="12" rx="2"/><rect x="22" y="28" width="12" height="12" rx="2"/>')}
+});
+function wareFor(r){if(WARE_OF[r.id])return WARE_OF[r.id];
+ const g=(r.gear||'')+' '+r.name,st=r.steps.map(x=>x.t+' '+(x.n||'')).join(' ');const L=[];
+ const drip=['grinder','cscale','kettle','cthermo'];
+ const add=(...k)=>k.forEach(x=>{if(!L.includes(x))L.push(x)});
+ switch(r.m){
+  case 'v60':add(...drip,'v60','filterCone','server');break;
+  case 'iced':add(...drip,'v60','filterCone','server','ice');break;
+  case 'kalita':add(...drip,'kalitaD','filterWave','server');break;
+  case 'origami':add(...drip,'origamiD','filterCone','server');break;
+  case 'bluebottle':add(...drip,'bbD','filterWave','server');break;
+  case 'chemex':add(...drip,'chemexD','filterChemex');break;
+  case 'switch':add(...drip);if(/UFO/.test(g))add('ufo');add('switchD','filterCone','server');break;
+  case 'aero':add('grinder','cscale','kettle','aero','aeroFilter','mug');break;
+  case 'french':add('grinder','cscale','kettle','french','spoon');break;
+  case 'dripbag':add('dripbag','kettle','mug');break;
+  default:add(...drip,'otherD','filterCone','server');
+ }
+ if(/Melodrip/i.test(g))add('melodrip');if(/WDT/.test(g))add('wdt');if(/젓/.test(st))add('spoon');
+ return L}
+
 
 const isTea=r=>r?.cat==='tea';
 const KEY='tteum-custom-v1';
@@ -466,7 +514,7 @@ function renderDetail(){const r=cur(),k=scale(),tea=isTea(r);
  const changed=Math.abs(st.c-r.c)>.01||Math.abs(st.r-r.water/r.c)>.01;
  $('saved').innerHTML=changed?`<span>바꾼 양을 이 레시피에 기억해 둘게요</span><button id="resetAmt">원래대로</button>`:'';
  $('dmeta').innerHTML=[r.champ?`세계 브루어스컵 ${esc(r.champ)} 우승`:'',tea?`차 ${esc(r.grind)}`:`비율 1:${(+st.r).toFixed(1)}`,tea?(r.steps.filter(x=>x.k==='steep').length?`${r.steps.filter(x=>x.k==='steep').length}번 우림`:''):`분쇄 ${esc(r.grind)}`,`온도 ${esc(tempTxt(r.temp))}`,r.gear?esc(r.gear):'',`총 ${fmt(tot(r))}`].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
- const wl=WARE_OF[r.id]||[];$('dware').classList.toggle('hide',!wl.length);$('wgrid').innerHTML=wl.map(k=>{const w=WARE[k];return `<div class="wc">${w.g}<div><b>${esc(w.n)}${w.h?`<small>${esc(w.h)}</small>`:''}</b><p>${esc(w.r)}</p><div class="alt">없으면: ${esc(w.a)}</div></div></div>`}).join('');
+ const wl=wareFor(r);$('dware').querySelector('h3').textContent=tea?'준비할 다기':'준비할 도구';$('dware').classList.toggle('hide',!wl.length);$('wgrid').innerHTML=wl.map(k=>{const w=WARE[k];return `<div class="wc">${w.g}<div><b>${esc(w.n)}${w.h?`<small>${esc(w.h)}</small>`:''}</b><p>${esc(w.r)}</p>${w.a?`<div class="alt">없으면: ${esc(w.a)}</div>`:''}</div></div>`}).join('');
  $('dnote').classList.toggle('hide',!r.note);$('dnote').textContent=r.note?'노트: '+r.note:'';
  let t=0;$('dsteps').innerHTML=r.steps.map(s=>{const h=`<li>${sIcon(kindOf(s))}<div>${esc(s.t)}${s.n?`<small>${esc(s.n)}</small>`:''}</div><span class="g">${s.w!=null?rnd(s.w*k)+'g까지':''}<span class="du">${fmt(t)} 시작 · ${fmt(s.d)}</span></span></li>`;t+=s.d;return h}).join('');
  $('dsrc').innerHTML=r.url?`레시피 출처: <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.by)}</a>${r.yt?` · <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.yt)}" target="_blank" rel="noopener">${r.champ?'대회 영상 보기':'유튜브 영상 보기'}</a><br>원두와 장비에 따라 시간이 달라질 수 있어요. 영상과 함께 참고하세요.`:' · 원작자 영상을 함께 참고하세요.'}`:r.mine?'직접 만든 레시피예요.':'일반적인 추출 비율로 만든 기본 레시피예요.';
