@@ -100,11 +100,13 @@ header button{background:transparent;color:#f6ece3;border-color:#ffffff40}
 .mt svg{width:92px;height:92px}
 .mt b{font:400 21px "Do Hyeon",sans-serif}
 .mt span{font-size:12px;color:#ecd9c8}
-.mt.gold{background:#8a5a00}.mt.mine{background:transparent;border:2px dashed var(--roast2);color:var(--ink)}.mt.mine span{color:var(--mute)}
+.mt.gold{background:#8a5a00}.mt.tea{background:#4b6b34}.mt.mine{background:transparent;border:2px dashed var(--roast2);color:var(--ink)}.mt.mine span{color:var(--mute)}
 .rr{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;height:auto;width:100%;background:var(--roast2);color:#fff;border:0;border-radius:14px}
 .rr div{flex:1}.rr b{display:block;font-size:17px}.rr small{color:#ecd9c8;font-size:13px}
 .rr time{font:400 20px "Do Hyeon";font-variant-numeric:tabular-nums}
-.rr .tag{background:#ffffff26;color:#fff}.rr .tag.gold{background:#f0c35a;color:#3b2416}
+.rr .tag{background:#ffffff26;color:#fff}
+.tea-ui .rr{background:#4b6b34}.tea-ui .nxc{background:#4b6b34}.tea-ui header{background:#2f4a22}
+.tea-ui #splash{display:none}.rr .tag.gold{background:#f0c35a;color:#3b2416}
 .rc{display:flex;gap:14px;align-items:center;text-align:left;padding:14px;height:auto;width:100%;background:var(--card)}
 .rc svg{flex:none;width:52px;height:52px}
 .rc b{display:block;font-size:17px}
@@ -128,6 +130,7 @@ header button{background:transparent;color:#f6ece3;border-color:#ffffff40}
 <section id="hub" class="hide">
   <div class="tiles">
     <button class="tile" id="tCoffee" aria-label="Coffee 열기"><img alt="" src="data:image/webp;base64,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"><b>Coffee</b><span>핸드드립 레시피 타이머</span></button>
+    <button class="tile" id="tTea" aria-label="Tea 열기"><img alt="" src="data:image/webp;base64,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"><b>Tea</b><span>중국·한국·일본 차 우리기</span></button>
   </div>
   <div class="share">
     <p><b>친구에게 알려주기</b>링크를 보내면 설치 없이 바로 쓸 수 있어요. 휴대폰에서는 브라우저 메뉴의 '홈 화면에 추가'로 앱처럼 쓸 수 있어요.</p>
@@ -170,9 +173,9 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
 <section id="detail" class="hide">
   <div class="meta" id="dmeta"></div>
   <div class="adj">
-    <div><label for="cof">원두 (g)</label><div class="step"><button data-a="cof" data-d="-1" aria-label="원두 줄이기">−</button><input id="cof" type="number" inputmode="decimal" min="5" max="100" step="0.5"><button data-a="cof" data-d="1" aria-label="원두 늘리기">+</button></div></div>
-    <div><label for="rat">비율 (1 : x)</label><div class="step"><button data-a="rat" data-d="-0.5" aria-label="비율 낮추기">−</button><input id="rat" type="number" inputmode="decimal" min="5" max="25" step="0.5"><button data-a="rat" data-d="0.5" aria-label="비율 높이기">+</button></div></div>
-    <div class="total"><span>총 물 양</span><b id="dwater"></b></div>
+    <div><label for="cof" id="lCof">원두 (g)</label><div class="step"><button data-a="cof" data-d="-1" aria-label="원두 줄이기">−</button><input id="cof" type="number" inputmode="decimal" min="5" max="100" step="0.5"><button data-a="cof" data-d="1" aria-label="원두 늘리기">+</button></div></div>
+    <div><label for="rat" id="lRat">비율 (1 : x)</label><div class="step"><button data-a="rat" data-d="-0.5" aria-label="비율 낮추기">−</button><input id="rat" type="number" inputmode="decimal" min="5" max="25" step="0.5"><button data-a="rat" data-d="0.5" aria-label="비율 높이기">+</button></div></div>
+    <div class="total"><span id="lWater">총 물 양</span><b id="dwater"></b></div>
     <div class="saved" id="saved"></div>
   </div>
   <div class="note hide" id="dnote"></div>
@@ -278,7 +281,7 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
 
 <script>
 {
-const M={v60:'Hario V60',switch:'Hario Switch',kalita:'Kalita Wave',origami:'Origami',bluebottle:'Blue Bottle 드리퍼',chemex:'Chemex',aero:'AeroPress',french:'French Press',dripbag:'드립백',iced:'아이스',other:'기타 드리퍼'};
+const M={v60:'Hario V60',switch:'Hario Switch',kalita:'Kalita Wave',origami:'Origami',bluebottle:'Blue Bottle 드리퍼',chemex:'Chemex',aero:'AeroPress',french:'French Press',dripbag:'드립백',iced:'아이스',other:'기타 드리퍼',cn:'중국식',kr:'한국식',jp:'일본식'};
 const S=(t,d,w,n='')=>({t,d,w,n});
 const BASE=[
 {id:'hoff-v60',m:'v60',name:'V60 1인분',by:'James Hoffmann',url:'https://www.youtube.com/@jameshoffmann',c:15,water:250,temp:'95~100',grind:'중간~가늘게',steps:[S('뜸 들이기',45,50,'원두가 모두 젖도록 붓고 살살 돌려주세요'),S('2차 붓기',15,100,'중앙에서 원을 그리며'),S('잠시 대기',10,null),S('3차 붓기',10,150),S('잠시 대기',10,null),S('4차 붓기',10,200),S('잠시 대기',10,null),S('5차 붓기',10,250),S('돌리고 내리기',60,null,'드리퍼를 살짝 돌려 바닥을 평평하게, 다 빠질 때까지')]},
@@ -323,6 +326,36 @@ function splitSteps(steps){const out=[];let pw=0,closed=false;
   m.push(x)}
  return m}
 BASE.forEach(r=>{r.steps=splitSteps(r.steps)});
+
+/* 차 레시피: k = heat(예열)·cool(식히기)·rinse(세차)·add(물 붓기)·steep(우리기)·serve(따르기)·whisk(격불), stop = 이 단계 뒤에 멈추고 다음 우림을 기다려요 */
+const T=(t,d,k,n='',stop=false)=>({t,d,w:null,k,n,stop});
+const infuse=(list,serveSec=10,tip='')=>list.flatMap((sec,i)=>[T(`${i+1}탕 우리기`,sec,'steep',i===0?tip:''),T(`${i+1}탕 따르기`,serveSec,'serve','공도배(숙우)나 잔에 남김없이 따라요',i<list.length-1)]);
+const TEA=[
+{id:'cn-oolong',cat:'tea',m:'cn',dev:'gaiwan',name:'우롱차 공부차 (개완)',by:'공부차 일반 가이드',url:'https://china-sourcing-guide.pages.dev/culture/chinese-tea-ceremony-guide/',yt:'gongfu cha oolong gaiwan',c:7,water:105,temp:'95',grind:'철관음·대홍포 등 우롱',unit:'tea',
+ steps:[T('다구 예열',15,'heat','개완·공도배·잔에 뜨거운 물을 부어 데우고 버려요'),T('세차 (찻잎 씻기)',8,'rinse','물을 붓고 바로 따라 버려요. 찻잎이 깨어나요',true),...infuse([20,25,30,40,50,60],10,'뚜껑을 덮고 기다려요')]},
+{id:'cn-shou',cat:'tea',m:'cn',dev:'gaiwan',name:'보이 숙차 공부차',by:'Yunnan Sourcing 가이드',url:'https://yunnansourcing.com/pages/brewing-guide-for-green-black-oolong-and-pu-erh-teas',yt:'ripe pu erh gongfu brewing',c:6,water:100,temp:'100',grind:'숙차(익힌 보이차)',unit:'tea',
+ steps:[T('다구 예열',15,'heat','끓는 물로 데워요. 보이차는 팔팔 끓는 물이 좋아요'),T('1차 세차',15,'rinse','물을 붓고 15초 뒤 따라 버려요'),T('2차 세차',15,'rinse','한 번 더 씻어요. 숙차는 두 번 씻는 게 좋아요',true),...infuse([10,15,20,30,45,60],10,'짧게 우려요. 진하면 시간을 줄여요')]},
+{id:'cn-longjing',cat:'tea',m:'cn',dev:'glass',name:'서호 용정 (유리잔)',by:'Teavivre 가이드',url:'https://www.teavivre.com/info/brew-dragon-well-green-tea.html',yt:'how to brew longjing dragon well glass',c:2,water:150,temp:'80~85',grind:'롱징(용정) 녹차',unit:'tea',
+ steps:[T('유리잔 예열',10,'heat','뜨거운 물로 잔을 데우고 버려요'),T('물 1/3 붓기',5,'add','80℃ 물을 잔의 1/3만 부어요'),T('돌리며 향 맡기',15,'whisk','잔을 살살 돌려 찻잎을 적시고 향을 맡아요'),T('물 채우기',5,'add','잔의 3/4까지 채워요'),T('1탕 우리기',120,'steep','찻잎이 펴지며 가라앉는 걸 보세요'),T('1/3 남기고 마시기',20,'serve','다 마시지 말고 1/3을 남겨요',true),T('물 다시 채우기',5,'add','남긴 차에 물을 채워요'),T('2탕 우리기',120,'steep'),T('1/3 남기고 마시기',20,'serve','',true),T('물 다시 채우기',5,'add'),T('3탕 우리기',140,'steep','갈수록 10~20초씩 늘려요'),T('마시기',20,'serve')]},
+{id:'kr-sejak',cat:'tea',m:'kr',dev:'dagwan',name:'녹차 세작 (다관·숙우)',by:'우리 녹차 우리는 법',url:'https://damoang.net/lecture/8792',yt:'녹차 우리는 법 다관 숙우',c:3,water:150,temp:'70',grind:'세작(두물차) 녹차',unit:'tea',
+ steps:[T('다관·잔 예열',15,'heat','끓는 물로 다관과 잔을 데우고 버려요'),T('숙우에 물 식히기',30,'cool','끓는 물을 숙우에 따라 70℃쯤으로 식혀요'),T('다관에 물 붓기',8,'add','식힌 물을 찻잎 위로 살며시 부어요'),T('1탕 우리기',60,'steep','뚜껑을 덮고 기다려요'),T('1탕 따르기',15,'serve','잔에 조금씩 번갈아 따라 농도를 맞춰요',true),T('물 식히기',20,'cool'),T('2탕 우리기',90,'steep','앞보다 30초 더'),T('2탕 따르기',15,'serve','',true),T('물 식히기',20,'cool'),T('3탕 우리기',120,'steep'),T('3탕 따르기',15,'serve')]},
+{id:'kr-jiheo',cat:'tea',m:'kr',dev:'dagwan',name:'녹차 여러 번 우리기 (지허 우림법)',by:'다음 카페 차 모임',url:'https://m.cafe.daum.net/choinmock/Ixuy/1447',yt:'녹차 여러번 우리기',c:2,water:100,temp:'80',grind:'우전·세작 녹차',unit:'tea',
+ steps:[T('다관·잔 예열',15,'heat'),T('물 식히기',25,'cool','80℃쯤으로 식혀요'),...infuse([60,20,30,45,68],12,'첫 잔은 1분, 그다음은 짧게 시작해 50%씩 늘려요')]},
+{id:'kr-hwangcha',cat:'tea',m:'kr',dev:'dagwan',name:'황차 (발효차)',by:'Rare Tea Company',url:'https://rareteacompany.com/en-ca/products/korean-hwangcha-yellow-tea',yt:'황차 우리는 법',c:3,water:150,temp:'80',grind:'한국 황차·발효차',unit:'tea',
+ steps:[T('다관·잔 예열',15,'heat'),T('물 식히기',20,'cool','80℃쯤으로 식혀요'),...infuse([90,90,120],15,'꿀 같은 단맛이 우러나요. 조금 넘겨도 잘 쓰지 않아요')]},
+{id:'jp-sencha',cat:'tea',m:'jp',dev:'kyusu',name:'센차 (큐스)',by:'Just One Cookbook',url:'https://www.justonecookbook.com/how-to-make-japanese-green-tea',yt:'how to brew sencha kyusu',c:10,water:210,temp:'80',grind:'센차(전차)',unit:'tea',
+ steps:[T('잔에 물 식히기',30,'cool','끓는 물을 찻잔에 먼저 따라 식혀요'),T('큐스에 물 붓기',8,'add','잔의 물을 찻잎 위로 부어요'),T('1탕 우리기',60,'steep','큐스를 흔들지 마세요. 쓴맛이 나요'),T('1탕 따르기',15,'serve','잔마다 조금씩 돌려 따르고 마지막 한 방울까지',true),T('2탕 우리기',20,'steep','찻잎이 이미 펴져서 짧게'),T('2탕 따르기',15,'serve','',true),T('3탕 우리기',60,'steep','조금 더 뜨거운 물로 길게'),T('3탕 따르기',15,'serve')]},
+{id:'jp-ureshino',cat:'tea',m:'jp',dev:'kyusu',name:'센차 감칠맛 우리기 (우레시노)',by:'일본 관광청 다국어 해설',url:'https://www.mlit.go.jp/tagengo-db/common/001917437.docx',yt:'嬉野茶 淹れ方',c:9,water:120,temp:'70',grind:'센차·다마료쿠차',unit:'tea',
+ steps:[T('잔에 물 식히기',40,'cool','끓는 물을 잔에 따라 70℃까지 식혀요'),T('큐스에 물 붓기',8,'add','식힌 물을 찻잎 위로'),T('1탕 우리기',90,'steep','뚜껑을 덮고 흔들지 마세요'),T('1탕 따르기',20,'serve','잔마다 조금씩 번갈아, 마지막 방울까지 털어요',true),T('뜨거운 물 붓기',5,'add','두 번째는 식히지 않은 물'),T('2탕 우리기',90,'steep'),T('2탕 따르기',20,'serve')]},
+{id:'jp-gyokuro',cat:'tea',m:'jp',dev:'kyusu',name:'교쿠로 (옥로)',by:'Japanese Tea SG',url:'https://japanesetea.sg/japanese-tea-pedia/behind-the-leaves/how-to-brew-gyokuro-the-traditional-way/',yt:'how to brew gyokuro traditional',c:8,water:100,temp:'50 → 70',grind:'교쿠로',unit:'tea',
+ steps:[T('물 50℃로 식히기',60,'cool','그릇을 두세 번 옮겨 담으면 한 번에 약 10℃씩 내려가요'),T('큐스에 물 붓기',8,'add'),T('1탕 우리기',120,'steep','50℃로 2분. 진한 감칠맛이 나요'),T('1탕 따르기',15,'serve','마지막 한 방울이 가장 진해요',true),T('70℃ 물 붓기',5,'add','두 번째는 70℃'),T('2탕 우리기',60,'steep'),T('2탕 따르기',15,'serve')]},
+{id:'jp-matcha',cat:'tea',m:'jp',dev:'chawan',name:'말차 우스차',by:'Ippodo Tea',url:'https://global.ippodo-tea.co.jp/blogs/tea-recipe/basic-usucha-matcha',yt:'ippodo usucha how to make',c:2,water:60,temp:'80',grind:'말차 가루',unit:'matcha',
+ steps:[T('다완·차선 데우기',30,'heat','뜨거운 물에 차선 끝을 담가 부드럽게 해요'),T('물 버리고 닦기',10,'serve','다완의 물기를 닦아요'),T('말차 체에 걸러 넣기',15,'add','덩어리 없이 고와야 거품이 잘 나요'),T('뜨거운 물 붓기',5,'add','80℃ 물'),T('격불 (거품 내기)',15,'whisk','M자로 빠르게 저어 고운 거품을 내요'),T('마무리',5,'serve','차선을 가운데서 살며시 들어 올려요')]},
+{id:'jp-hojicha',cat:'tea',m:'jp',dev:'kyusu',name:'호지차',by:'Just One Cookbook',url:'https://www.justonecookbook.com/how-to-make-japanese-green-tea',yt:'how to brew hojicha',c:10,water:240,temp:'100',grind:'호지차(볶은 녹차)',unit:'tea',
+ steps:[T('큐스 예열',10,'heat'),T('끓는 물 붓기',8,'add','팔팔 끓는 물이 좋아요'),...infuse([35,40],15,'고소한 향이 금방 우러나요')]}
+];
+BASE.push(...TEA);
+const isTea=r=>r?.cat==='tea';
 const KEY='tteum-custom-v1';
 let custom=[];try{custom=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const all=()=>[...custom,...BASE];
@@ -333,7 +366,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const rnd=x=>Math.round(x);
-let st={view:'home',filter:'',id:null,c:15,r:16.7,editId:null};
+let st={view:'home',cat:'coffee',filter:'',id:null,c:15,r:16.7,editId:null};
 
 function icon(m){const col=m==='iced'?'var(--water)':'var(--roast2)';
  const shapes={french:'<rect x="14" y="12" width="24" height="30" rx="3"/><line x1="26" y1="6" x2="26" y2="20"/>',aero:'<rect x="17" y="8" width="18" height="30" rx="2"/><line x1="14" y1="42" x2="38" y2="42"/>',chemex:'<path d="M14 8h24l-9 18 9 18H14l9-18z"/>',dripbag:'<rect x="15" y="10" width="22" height="26" rx="2"/><path d="M11 16l4 4M41 16l-4 4"/>'};
@@ -341,25 +374,26 @@ function icon(m){const col=m==='iced'?'var(--water)':'var(--roast2)';
 
 let popping=false,booted=false,leaveArm=0;
 function show(v){st.view=v;for(const s of['hub','home','detail','brew','edit'])$(s).classList.toggle('hide',s!==v);
- $('back').classList.toggle('hide',v==='hub');$('newBtn').classList.toggle('hide',!(v==='home'&&(st.filter===''||st.filter==='mine')));
- if(v==='hub'){$('htitle').textContent='StepTimer';$('hsub').textContent='무엇을 만들까요?'}
- if(v==='home'){$('htitle').textContent=st.filter?FT(st.filter):'Coffee';$('hsub').textContent=st.filter?'레시피를 고르면 단계마다 안내해 드려요':'추출 도구를 골라 주세요'}
+ $('back').classList.toggle('hide',v==='hub');$('newBtn').classList.toggle('hide',!(v==='home'&&st.cat==='coffee'&&(st.filter===''||st.filter==='mine')));
+ if(v==='hub'){document.body.classList.remove('tea-ui');$('htitle').textContent='StepTimer';$('hsub').textContent='무엇을 만들까요?'}
+ if(v==='home'){const tea=st.cat==='tea';$('htitle').textContent=st.filter?FT(st.filter):(tea?'Tea':'Coffee');$('hsub').textContent=st.filter?'레시피를 고르면 단계마다 안내해 드려요':(tea?'우리는 방식을 골라 주세요':'추출 도구를 골라 주세요')}
  scrollTo(0,0);snap();
- if(!popping&&booted&&v!=='hub')try{history.pushState({st:v},'','#'+(v==='home'?(st.filter?'coffee-'+st.filter:'coffee'):v==='detail'?'recipe':v))}catch(e){}}
+ if(!popping&&booted&&v!=='hub')try{history.pushState({st:v},'','#'+(v==='home'?(st.filter?st.cat+'-'+st.filter:st.cat):v==='detail'?'recipe':v))}catch(e){}}
 
-const FT=f=>f==='champ'?'대회 우승 레시피':f==='mine'?'내 레시피':(M[f]||f);
+const FT=f=>f==='champ'?'대회 우승 레시피':f==='mine'?'내 레시피':({cn:'중국식 차',kr:'한국식 차',jp:'일본식 차'}[f]||M[f]||f);
 const ORDER=['v60','kalita','origami','bluebottle','chemex','switch','aero','french','dripbag','iced','other'];
 function mini(m){const d=DEV[devOf(m)];const w=v=>v.replaceAll('var(--ink)','#fff').replaceAll('var(--roast2)','#fff').replaceAll('var(--water)','#bfe0ff').replaceAll('var(--mute)','#ecd9c8').replace(/class="drip"/g,'');
  return `<svg viewBox="20 10 160 180" aria-hidden="true">${w(`<path d="${d.body}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>`+d.extra(true))}</svg>`}
-function renderHome(){const L=all();
+function renderHome(){const tea=st.cat==='tea';const L=all().filter(r=>tea?isTea(r):!isTea(r));
  $('mgrid').classList.toggle('hide',!!st.filter);$('list').classList.toggle('hide',!st.filter);
  if(!st.filter){
+  if(tea){const SUB={cn:'공부차·개완·유리잔',kr:'다관·숙우',jp:'큐스·말차'};$('mgrid').innerHTML=['cn','kr','jp'].map(m=>`<button class="mt tea" data-f="${m}">${mini(m)}<b>${esc(M[m])}</b><span>${SUB[m]} · ${L.filter(r=>r.m===m).length}가지</span></button>`).join('');return}
   const tiles=ORDER.filter(m=>L.some(r=>r.m===m)).map(m=>`<button class="mt" data-f="${m}">${mini(m)}<b>${esc(M[m])}</b><span>레시피 ${L.filter(r=>r.m===m).length}개</span></button>`);
   tiles.unshift(`<button class="mt gold" data-f="champ"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M16 10h20v10a10 10 0 0 1-20 0z"/><path d="M16 13h-6q0 9 7 9M36 13h6q0 9-7 9M26 30v8M18 42h16"/></svg><b>대회 우승</b><span>레시피 ${L.filter(r=>r.champ).length}개</span></button>`);
   tiles.push(`<button class="mt mine" data-f="mine"><svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="var(--roast2)" stroke-width="3" stroke-linecap="round"><path d="M10 16h32M10 26h32M10 36h32"/><circle cx="18" cy="16" r="4" fill="var(--bg)"/><circle cx="32" cy="26" r="4" fill="var(--bg)"/><circle cx="22" cy="36" r="4" fill="var(--bg)"/></svg><b>내 레시피</b><span>${custom.length?`레시피 ${custom.length}개`:'직접 만들기'}</span></button>`);
   $('mgrid').innerHTML=tiles.join('');return}
  const f=st.filter,rs=L.filter(r=>f==='mine'?r.mine:f==='champ'?r.champ:r.m===f).sort((x,y)=>f==='champ'?(+y.champ)-(+x.champ):0);
- $('list').innerHTML=rs.length?rs.map(r=>`<button class="rr" data-id="${esc(r.id)}"><div><b>${esc(r.name)}${r.champ?`<span class="tag gold">${esc(r.champ)} 우승</span>`:''}</b><small>${esc(r.by)} · ${r.c}g / ${r.water}g${f==='champ'||f==='mine'?' · '+esc(M[r.m]||r.m):''}</small></div><time>${fmt(tot(r))}</time></button>`).join(''):'<p style="color:var(--mute);text-align:center;padding:30px">아직 만든 레시피가 없어요. 위의 ‘+ 내 레시피’로 만들어 보세요.</p>'}
+ $('list').innerHTML=rs.length?rs.map(r=>`<button class="rr" data-id="${esc(r.id)}"><div><b>${esc(r.name)}${r.champ?`<span class="tag gold">${esc(r.champ)} 우승</span>`:''}</b><small>${esc(r.by)} · ${isTea(r)?`${r.unit==='matcha'?'말차':'찻잎'} ${r.c}g / 물 ${r.water}ml`:`${r.c}g / ${r.water}g`}${f==='champ'||f==='mine'?' · '+esc(M[r.m]||r.m):''}</small></div><time>${fmt(tot(r))}</time></button>`).join(''):'<p style="color:var(--mute);text-align:center;padding:30px">아직 만든 레시피가 없어요. 위의 ‘+ 내 레시피’로 만들어 보세요.</p>'}
 const tot=r=>r.steps.reduce((a,s)=>a+s.d,0);
 const cur=()=>all().find(r=>r.id===st.id);
 const scale=()=>{const r=cur();return st.c*st.r/r.water};
@@ -380,17 +414,26 @@ function sIcon(k){const c='var(--roast2)',w='var(--water)';const p={
  stir:`<path d="M22 4L12 22" stroke="${c}" stroke-width="3"/><ellipse cx="11" cy="24" rx="4" ry="3" fill="${c}"/><path d="M5 28h22" stroke="${w}" stroke-width="2.5"/>`,
  press:`<path d="M16 3v14M8 17h16" stroke="${c}" stroke-width="3"/><rect x="7" y="13" width="18" height="16" rx="2" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M16 19v6M13 22l3 3 3-3" stroke="${w}" stroke-width="2"/>`,
  drain:`<path d="M5 6h22l-8 12h-6z" stroke="${c}" stroke-width="2.5" fill="none"/><circle cx="16" cy="24" r="2.5" fill="${c}"/><circle cx="16" cy="30" r="1.8" fill="${c}" opacity=".6"/>`,
- other:`<circle cx="16" cy="16" r="10" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M16 10v7l4 3" stroke="${c}" stroke-width="2.5" fill="none"/>`};
+ other:`<circle cx="16" cy="16" r="10" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M16 10v7l4 3" stroke="${c}" stroke-width="2.5" fill="none"/>`,
+ heat:`<path d="M16 4c4 6 8 9 8 15a8 8 0 0 1-16 0c0-4 3-6 4-9 1 3 2 4 4 5 0-4 0-7 0-11z" stroke="#d9772b" stroke-width="2.3" fill="none"/>`,
+ cool:`<rect x="13" y="4" width="6" height="18" rx="3" stroke="${c}" stroke-width="2.3" fill="none"/><circle cx="16" cy="25" r="4" fill="${w}"/><path d="M16 12v13" stroke="${w}" stroke-width="2.5"/>`,
+ rinse:`<path d="M6 12q10 8 20 0M9 18q7 6 14 0" stroke="${w}" stroke-width="2.5" fill="none"/><path d="M5 26h22" stroke="${c}" stroke-width="2.5"/>`,
+ add:`<path d="M6 14h14v10a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z" fill="${c}"/><path d="M20 16q6-1 7-6" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M27 12v12" stroke="${w}" stroke-width="2.5" stroke-dasharray="3 3"/>`,
+ steep:`<path d="M9 5h14M9 27h14M11 5q0 8 5 11q5-3 5-11M11 27q0-8 5-11q5 3 5 11" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M20 22q6-6 8-2q-2 5-8 2z" fill="#5b8a2e"/>`,
+ serve:`<path d="M5 20h16v4a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="${c}"/><path d="M21 22h3a2 2 0 0 0 0-4h-3" stroke="${c}" stroke-width="2" fill="none"/><path d="M13 4v12" stroke="#c98a2e" stroke-width="3" stroke-dasharray="3 3"/>`,
+ whisk:`<path d="M5 22l5-8 5 8 5-8 5 8" stroke="#5b8a2e" stroke-width="2.5" fill="none"/><path d="M4 27h24" stroke="${c}" stroke-width="2.5"/>`};
  return `<svg viewBox="0 0 32 32" aria-hidden="true">${p[k]||p.other}</svg>`}
-function renderDetail(){const r=cur(),k=scale();
+function renderDetail(){const r=cur(),k=scale(),tea=isTea(r);
+ $('lCof').textContent=tea?(r.unit==='matcha'?'말차 (g)':'찻잎 (g)'):'원두 (g)';$('lRat').textContent=tea?'찻잎 1g당 물 (ml)':'비율 (1 : x)';$('lWater').textContent=tea?'한 번에 붓는 물':'총 물 양';
  $('cof').value=+st.c.toFixed(1);$('rat').value=+st.r.toFixed(1);
- const w=st.c*st.r;$('dwater').textContent=rnd(w)+'g'+(r.ice?` + 얼음 ${rnd(r.ice*k)}g`:'');
+ const w=st.c*st.r;$('dwater').textContent=rnd(w)+(tea?'ml':'g')+(r.ice?` + 얼음 ${rnd(r.ice*k)}g`:'');
  const changed=Math.abs(st.c-r.c)>.01||Math.abs(st.r-r.water/r.c)>.01;
  $('saved').innerHTML=changed?`<span>바꾼 양을 이 레시피에 기억해 둘게요</span><button id="resetAmt">원래대로</button>`:'';
- $('dmeta').innerHTML=[r.champ?`세계 브루어스컵 ${esc(r.champ)} 우승`:'',`비율 1:${(+st.r).toFixed(1)}`,`분쇄 ${esc(r.grind)}`,`온도 ${esc(tempTxt(r.temp))}`,r.gear?esc(r.gear):'',`총 ${fmt(tot(r))}`].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+ $('dmeta').innerHTML=[r.champ?`세계 브루어스컵 ${esc(r.champ)} 우승`:'',tea?`차 ${esc(r.grind)}`:`비율 1:${(+st.r).toFixed(1)}`,tea?(r.steps.filter(x=>x.k==='steep').length?`${r.steps.filter(x=>x.k==='steep').length}번 우림`:''):`분쇄 ${esc(r.grind)}`,`온도 ${esc(tempTxt(r.temp))}`,r.gear?esc(r.gear):'',`총 ${fmt(tot(r))}`].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
  $('dnote').classList.toggle('hide',!r.note);$('dnote').textContent=r.note?'노트: '+r.note:'';
  let t=0;$('dsteps').innerHTML=r.steps.map(s=>{const h=`<li>${sIcon(kindOf(s))}<div>${esc(s.t)}${s.n?`<small>${esc(s.n)}</small>`:''}</div><span class="g">${s.w!=null?rnd(s.w*k)+'g까지':''}<span class="du">${fmt(t)} 시작 · ${fmt(s.d)}</span></span></li>`;t+=s.d;return h}).join('');
  $('dsrc').innerHTML=r.url?`레시피 출처: <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.by)}</a>${r.yt?` · <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.yt)}" target="_blank" rel="noopener">${r.champ?'대회 영상 보기':'유튜브 영상 보기'}</a><br>원두와 장비에 따라 시간이 달라질 수 있어요. 영상과 함께 참고하세요.`:' · 원작자 영상을 함께 참고하세요.'}`:r.mine?'직접 만든 레시피예요.':'일반적인 추출 비율로 만든 기본 레시피예요.';
+ document.body.classList.toggle('tea-ui',tea);
  snap()}
 function keepAmt(){const r=cur();if(!r)return;const changed=Math.abs(st.c-r.c)>.01||Math.abs(st.r-r.water/r.c)>.01;if(changed)pref.rc[r.id]={c:st.c,r:st.r};else delete pref.rc[r.id];savePref()}
 
@@ -401,29 +444,35 @@ const isObs=s=>kindOf(s)==='drain'||/70%|빠질 때까지|빠지면/.test(s.t+' 
 function stepAt(t){const r=cur();let a=0;for(let i=0;i<r.steps.length;i++){if(t<a+durOf(i))return{i,a};a+=durOf(i)}return{i:r.steps.length,a}}
 function prevW(i){const r=cur();for(let j=i-1;j>=0;j--)if(r.steps[j].w!=null)return r.steps[j].w;return 0}
 function beep(f=880,d=.15){if(!$('snd').checked)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function startBrew(){el=0;run=false;beeped={};ext={};drawDev.k=null;show('brew');$('htitle').textContent=cur().name;$('hsub').textContent=`원두 ${st.c}g · 물 ${rnd(st.c*st.r)}g`;draw()}
+function startBrew(){el=0;run=false;beeped={};ext={};tick.lastI=0;drawDev.k=null;show('brew');$('htitle').textContent=cur().name;$('hsub').textContent=isTea(cur())?`${cur().unit==='matcha'?'말차':'찻잎'} ${+st.c.toFixed(1)}g · 물 ${rnd(st.c*st.r)}ml`:`원두 ${st.c}g · 물 ${rnd(st.c*st.r)}g`;draw()}
 function draw(){const r=cur(),k=scale(),T=totRun();const {i,a}=stepAt(el);
  $('ring').style.strokeDashoffset=578*(1-Math.min(1,el/T));
  const total=rnd(st.c*st.r);
- if(i>=r.steps.length){$('devWrap').classList.remove('swirl');$('stream').setAttribute('opacity',0);$('scd').textContent=fmt(T);$('scd').classList.remove('hot');$('cl').textContent='추출 완료';$('cn').textContent=advice();$('nx').innerHTML='';$('gauge').classList.add('hide');{const ls=r.steps[r.steps.length-1];$('obs').classList.toggle('hide',!isObs(ls));$('doneB').classList.add('hide');$('extB').textContent='아직 덜 빠졌어요 +15초'}$('clock').textContent=`총 시간 ${fmt(T)} · 물 ${total}g`;$('playB').textContent='다시 하기';lvl(1);return}
+ if(i>=r.steps.length){$('devWrap').classList.remove('swirl');$('stream').setAttribute('opacity',0);$('scd').textContent=fmt(T);$('scd').classList.remove('hot');$('cl').textContent=isTea(r)?'우림 완료':'추출 완료';$('cn').textContent=advice();$('nx').innerHTML='';$('gauge').classList.add('hide');{const ls=r.steps[r.steps.length-1];$('obs').classList.toggle('hide',!isObs(ls));$('doneB').classList.add('hide');$('extB').textContent='아직 덜 빠졌어요 +15초'}$('clock').textContent=`총 시간 ${fmt(T)} · 물 ${total}g`;$('playB').textContent='다시 하기';lvl(1);return}
  const s=r.steps[i],sd=durOf(i)||1,p=(el-a)/sd,pw=prevW(i);
  const now=s.w!=null?pw+(s.w-pw)*Math.min(1,p):pw, left=a+sd-el;
  $('obs').classList.toggle('hide',!isObs(s));$('extB').textContent='+15초';$('doneB').classList.remove('hide');
  $('scd').textContent=fmt(Math.ceil(left-1e-6));$('scd').classList.toggle('hot',run&&left<=3.05);
  $('cl').textContent=s.t;
  $('cn').textContent=s.n||(s.w!=null?'천천히 원을 그리며 부어 주세요':'기다려 주세요');
- $('gauge').classList.remove('hide');$('gnow').textContent=rnd(now*k);
+ const tea=isTea(r);
+ $('gauge').classList.toggle('hide',tea);$('gnow').textContent=rnd(now*k);
  const tg=s.w!=null?s.w:Math.max(pw,1);$('gtgt').textContent=s.w!=null?rnd(s.w*k)+'g':'';if(s.w==null)$('gnow').textContent='물 '+rnd(now*k)+'g';$('gfill').style.width=Math.min(100,now/tg*100)+'%';
- $('clock').textContent=`총 시간 ${fmt(el)} / ${fmt(T)} · 물 ${rnd(now*k)} / ${total}g`;
+ const nSteep=r.steps.filter(x=>x.k==='steep').length,curSteep=r.steps.slice(0,i+1).filter(x=>x.k==='steep').length;
+ $('clock').textContent=tea?`${nSteep?`${Math.max(1,curSteep)}탕 / ${nSteep}탕 · `:''}물 ${total}ml · ${tempOf(r,s)}`:`총 시간 ${fmt(el)} / ${fmt(T)} · 물 ${rnd(now*k)} / ${total}g`;
  const n=r.steps[i+1];$('nx').innerHTML=n?`<div><small>다음 단계</small><b>${esc(n.t)}${n.w!=null?' · '+rnd(n.w*k)+'g까지':''}</b></div><time>${fmt(n.d)}</time>`:`<div><small>다음 단계</small><b>완료</b></div>`;
- const ac=actOf(s),d=DEV[devOf(r.m)],pi=r.steps.findIndex(x=>actOf(x).press),span=d.bot-d.top-24;
+ const ac=actOf(s),d=DEV[devKey(r)],pi=r.steps.findIndex(x=>actOf(x).press),span=d.bot-d.top-24;
  const plunge=d.press?(ac.press?Math.min(1,p)*span:(pi>=0&&i>pi?span:0)):0;
  const key=i+'|'+(ac.wait&&run)+'|'+ac.valve+'|'+Math.round(plunge);
- if(drawDev.k!==key){drawDev.k=key;drawDev({wait:ac.wait&&run,valve:ac.valve,plunge})}
+ const liq=d.liq==='matcha'?(s.k==='whisk'||s.k==='serve'&&i>3?'#7fa33a':'#9cc35a'):d.liq==='tea'?(['steep','serve'].includes(s.k)&&r.steps.slice(0,i+1).some(x=>x.k==='steep')?'#c98a2e':W):W;
+ const key2=key+'|'+liq;
+ if(drawDev.k!==key2){drawDev.k=key2;drawDev({wait:ac.wait&&run,valve:ac.valve,plunge,liq})}
  $('devWrap').classList.toggle('swirl',ac.swirl&&run);
- $('stream').setAttribute('opacity',s.w!=null&&run?1:0);
- const maxW=Math.max(...r.steps.map(x=>x.w||0))||1;lvl((kindOf(s)==='drain'?Math.max(0,1-p):1)*now/maxW);
- $('playB').textContent=run?'일시정지':(el>0?'계속':'시작')}
+ $('stream').setAttribute('opacity',(tea?(s.k==='add'||s.k==='rinse'&&p<.4||s.k==='steep'&&el-a<2):s.w!=null)&&run?1:0);
+ if(tea){const K=s.k;lvl(K==='steep'||K==='whisk'?1:K==='add'?Math.min(1,p*1.2):K==='serve'?Math.max(0,1-p*1.4):K==='rinse'?(p<.5?1:Math.max(0,2-2*p)):K==='heat'?(p<.6?.8:0):0)}
+ else{const maxW=Math.max(...r.steps.map(x=>x.w||0))||1;lvl((kindOf(s)==='drain'?Math.max(0,1-p):1)*now/maxW)}
+ $('playB').textContent=run?'일시정지':(el>0?(tea&&el-a<0.05&&i>0&&r.steps[i-1].stop?'다음 우림 시작':'계속'):'시작')}
+function tempOf(r,s){const m=((s.t||'')+' '+(s.n||'')).match(/(\d{2,3})℃/);return (m?m[1]:String(r.temp).split(/[ →~]/)[0])+'℃'}
 /* 도구별 그림: body=물이 차는 영역, top/bot=물 높이 범위, sy=물줄기 끝 */
 const INK='var(--ink)',W='var(--water)',BR='var(--roast2)';
 const ln=(d,w=4)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -436,24 +485,31 @@ const DEV={
  aero:{body:'M70 50 H130 V140 H70 Z',top:50,bot:140,sy:48,press:true,extra:()=>ln('M64 140 h72',5)+ln('M78 150 h44 v24 q0 6 -6 6 h-32 q-6 0 -6 -6 z')+ln('M122 156 q12 0 12 10 q0 10 -12 10',3)},
  french:{body:'M64 62 H136 V166 Q136 172 130 172 H70 Q64 172 64 166 Z',top:62,bot:172,sy:40,press:true,extra:()=>ln('M136 80 q18 0 18 24 q0 24 -18 24')+`<rect x="60" y="52" width="80" height="9" rx="3" fill="${BR}"/>`},
  dripbag:{body:'M66 92 H134 V166 Q134 174 126 174 H74 Q66 174 66 166 Z',top:92,bot:174,sy:40,extra:()=>`<rect x="78" y="56" width="44" height="46" rx="3" fill="#e9dccd" stroke="${INK}" stroke-width="3"/><path d="M70 74 L78 66 M130 74 L122 66" stroke="${INK}" stroke-width="3"/>`+ln('M134 112 q16 0 16 18 q0 18 -16 18')},
+ gaiwan:{body:'M52 92 Q54 150 100 154 Q146 150 148 92 Z',top:92,bot:154,sy:86,liq:'tea',extra:()=>ln('M58 84 Q100 62 142 84')+`<circle cx="100" cy="66" r="6" fill="${INK}"/>`+ln('M40 164 Q100 180 160 164',4)},
+ dagwan:{body:'M58 96 Q56 162 100 164 Q144 162 142 96 Z',top:96,bot:164,sy:90,liq:'tea',extra:()=>ln('M70 92 Q100 74 130 92')+`<circle cx="100" cy="76" r="6" fill="${INK}"/>`+ln('M60 122 Q38 116 30 96')+ln('M142 104 q30 6 22 40')},
+ kyusu:{body:'M60 100 Q58 160 100 162 Q142 160 140 100 Z',top:100,bot:162,sy:94,liq:'tea',extra:()=>ln('M72 96 Q100 80 128 96')+`<circle cx="100" cy="82" r="5" fill="${INK}"/>`+ln('M60 124 Q42 118 34 102')+`<rect x="140" y="118" width="40" height="12" rx="5" fill="${BR}"/>`},
+ glass:{body:'M70 60 L130 60 L124 168 Q123 174 117 174 H83 Q77 174 76 168 Z',top:60,bot:174,sy:54,liq:'tea',extra:()=>[[88,150],[104,138],[112,158],[96,126]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="3" fill="#5b8a2e" transform="rotate(-25 ${x} ${y})"/>`).join('')},
+ chawan:{body:'M44 112 Q48 170 100 172 Q152 170 156 112 Z',top:112,bot:172,sy:100,liq:'matcha',extra:()=>ln('M80 176 h40',5)+`<g transform="rotate(18 150 70)">${ln('M150 30 V92',4)}${ln('M140 92 q10 14 20 0',3)}</g>`},
  iced:{body:'M50 58 L150 58 L112 116 L88 116 Z',top:58,bot:116,sy:56,extra:()=>`<rect x="72" y="120" width="56" height="7" rx="3" fill="${BR}"/>`+ln('M74 134 h52 l-4 40 q-1 6 -7 6 h-30 q-6 0 -7 -6 z')+[[84,156],[102,162],[110,148],[90,170]].map(([x,y])=>`<rect x="${x}" y="${y}" width="11" height="11" rx="2" fill="#dbeaf7" stroke="${W}" stroke-width="1.5"/>`).join('')+`<rect class="drip" x="98" y="128" width="4" height="6" rx="2" fill="${BR}"/>`}
 };
-const devOf=m=>({v60:'cone',origami:'flat',kalita:'flat',bluebottle:'flat',other:'flat',switch:'switch',chemex:'chemex',aero:'aero',french:'french',dripbag:'dripbag',iced:'iced'}[m]||'cone');
+const devOf=m=>({cn:'gaiwan',kr:'dagwan',jp:'kyusu',v60:'cone',origami:'flat',kalita:'flat',bluebottle:'flat',other:'flat',switch:'switch',chemex:'chemex',aero:'aero',french:'french',dripbag:'dripbag',iced:'iced'}[m]||'cone');
 let curDev=null;
-function drawDev(state){const d=DEV[devOf(cur().m)];curDev=d;
+function devKey(r){return r.dev||devOf(r.m)}
+function drawDev(state){const d=DEV[devKey(cur())];curDev=d;const LC=state.liq||W;
  const plunge=d.press?(state.plunge??0):null;
  const ph=d.press?`<g>${ln(`M100 ${(d===DEV.french?20:30)+plunge} V${d.top+6+plunge}`,4)}<rect x="${d===DEV.french?66:72}" y="${d.top+4+plunge}" width="${d===DEV.french?68:56}" height="6" rx="2" fill="${INK}"/></g>`:'';
  const bubbles=state.wait?[[86,0],[102,.5],[116,1]].map(([x,dl])=>`<circle class="bub" cx="${x}" cy="${d.top+22}" r="3" fill="#fff" style="animation-delay:${dl}s"/>`).join(''):'';
  $('dev').innerHTML=`<clipPath id="devClip"><path d="${d.body}"/></clipPath>
   <path d="${d.body}" fill="var(--card)"/>
-  <rect id="lvl" x="30" y="${d.bot}" width="140" height="0" fill="${W}" opacity=".8" clip-path="url(#devClip)"/>
-  <rect id="grounds" x="30" y="${d.bot-10}" width="140" height="10" fill="#6b3f22" opacity=".85" clip-path="url(#devClip)"/>
+  <rect id="lvl" x="30" y="${d.bot}" width="140" height="0" fill="${LC}" opacity=".85" clip-path="url(#devClip)"/>
+  ${d.liq?'':`<rect id="grounds" x="30" y="${d.bot-10}" width="140" height="10" fill="#6b3f22" opacity=".85" clip-path="url(#devClip)"/>`}
   ${bubbles}${ln(d.body)}${d.extra(state.valve)}${ph}`;
  $('stream').setAttribute('y2',d.sy);
 }
-function actOf(s){const t=s.t+' '+(s.n||'');if(s.k)return{swirl:s.k==='swirl'||s.k==='stir',press:s.k==='press',wait:s.k==='wait',valve:!/닫/.test(s.t)};return{swirl:/스핀|돌리|스월|섞기|젓기|크러스트/.test(t),press:/누르기|플런저/.test(t),wait:s.w==null&&!/누르기|따르기|빼기|걸기|드로다운|내리기|열기/.test(t),valve:!/닫/.test(s.t)}}
+function actOf(s){const t=s.t+' '+(s.n||'');if(s.k)return{swirl:['swirl','stir','whisk'].includes(s.k),press:s.k==='press',wait:s.k==='wait'||s.k==='steep',valve:!/닫/.test(s.t)};return{swirl:/스핀|돌리|스월|섞기|젓기|크러스트/.test(t),press:/누르기|플런저/.test(t),wait:s.w==null&&!/누르기|따르기|빼기|걸기|드로다운|내리기|열기/.test(t),valve:!/닫/.test(s.t)}}
 function lvl(f){if(!curDev)return;const h=(curDev.bot-curDev.top)*Math.min(1,f);$('lvl').setAttribute('y',curDev.bot-h);$('lvl').setAttribute('height',h)}
 function tick(ts){if(!run)return;el+=(ts-last)/1000;last=ts;const r=cur(),T=totRun();
+ {const st2=stepAt(el);if(isTea(r)&&st2.i>0&&st2.i<r.steps.length&&r.steps[st2.i-1].stop&&tick.lastI!==undefined&&tick.lastI<st2.i){el=st2.a;run=false;tick.lastI=st2.i;beep(990,.35);setTimeout(()=>beep(990,.35),400);relWake();draw();return}tick.lastI=st2.i}
  const {i,a}=stepAt(el);if(i<r.steps.length){const left=a+durOf(i)-el;
   for(const sec of[3,2,1])if(left<=sec&&!beeped[i+'-'+sec]){beeped[i+'-'+sec]=1;beep(660,.08)}}
  const pi=stepAt(el-((ts-last)/1000)).i;
@@ -462,11 +518,11 @@ function tick(ts){if(!run)return;el+=(ts-last)/1000;last=ts;const r=cur(),T=totR
  draw();if(run)raf=requestAnimationFrame(tick)}
 async function wake(){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
 function relWake(){try{wl?.release();wl=null}catch(e){}}
-function play(){const T=totRun();if(el>=T){el=0;beeped={};ext={}}
+function play(){const T=totRun();if(el>=T){el=0;beeped={};ext={};tick.lastI=0}
  run=!run;if(run){try{ac=ac||new AudioContext();ac.resume()}catch(e){};beeped['s'+stepAt(el).i]=1;if(el===0)beep(990,.3);last=performance.now();wake();raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);relWake()}draw()}
 function skip(){const r=cur();const {i,a}=stepAt(el);if(i>=r.steps.length)return;el=a+durOf(i);beeped['s'+(i+1)]=1;if(el>=totRun()){run=false;relWake()}else beep(990,.2);last=performance.now();draw()}
 
-function advice(){const r=cur();let d=0,obs=false;r.steps.forEach((s,i)=>{if(isObs(s)){obs=true;d+=ext[i]||0}});
+function advice(){const r=cur();if(isTea(r))return '차를 즐기세요. 떫거나 쓰면 물 온도나 우리는 시간을 줄이고, 연하면 찻잎을 조금 늘려 보세요.';let d=0,obs=false;r.steps.forEach((s,i)=>{if(isObs(s)){obs=true;d+=ext[i]||0}});
  if(!obs)return '맛있게 드세요. 다음엔 비율이나 분쇄도를 조금씩 바꿔 보세요.';
  const sec=Math.round(Math.abs(d));
  if(d<=-10)return `레시피보다 ${sec}초 빨리 빠졌어요. 맛이 묽거나 시큼했다면 다음엔 분쇄를 조금 더 가늘게 해 보세요.`;
@@ -510,15 +566,16 @@ addEventListener('popstate',()=>{
  if(st.view==='brew'&&run&&!leaveArm){leaveArm=1;try{history.pushState({st:'brew'},'','#brew')}catch(e){};toast('추출 중이에요. 한 번 더 누르면 타이머를 멈추고 나가요');setTimeout(()=>leaveArm=0,3000);return}
  leaveArm=0;popping=true;try{goBack()}finally{popping=false}});
 function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
-$('detail').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a==='cof'?'c':'r';st[k]=Math.max(5,+(st[k]+ +b.dataset.d).toFixed(1));keepAmt();renderDetail()});
+$('detail').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a==='cof'?'c':'r';const tea=isTea(cur());st[k]=Math.max(k==='c'&&tea?0.5:k==='c'?5:tea?10:5,+(st[k]+(k==='c'&&tea?0.5:1)*+b.dataset.d).toFixed(1));keepAmt();renderDetail()});
 $('saved').addEventListener('click',e=>{if(e.target.id!=='resetAmt')return;const r=cur();st.c=r.c;st.r=r.water/r.c;keepAmt();renderDetail()});
-$('cof').addEventListener('change',e=>{st.c=Math.max(5,+e.target.value||st.c);keepAmt();renderDetail()});
+$('cof').addEventListener('change',e=>{st.c=Math.max(isTea(cur())?0.5:5,+e.target.value||st.c);keepAmt();renderDetail()});
 $('rat').addEventListener('change',e=>{st.r=Math.max(5,+e.target.value||st.r);keepAmt();renderDetail()});
 $('startBtn').addEventListener('click',startBrew);
 $('playB').addEventListener('click',play);$('doneB').addEventListener('click',finishNow);$('extB').addEventListener('click',extend);$('skipB').addEventListener('click',skip);
-$('resetB').addEventListener('click',()=>{run=false;cancelAnimationFrame(raf);relWake();el=0;beeped={};ext={};draw()});
+$('resetB').addEventListener('click',()=>{run=false;cancelAnimationFrame(raf);relWake();el=0;beeped={};ext={};tick.lastI=0;drawDev.k=null;draw()});
 $('newBtn').addEventListener('click',()=>openEdit());
-$('tCoffee').addEventListener('click',()=>{st.filter='';renderHome();show('home')});
+$('tCoffee').addEventListener('click',()=>{st.cat='coffee';st.filter='';document.body.classList.remove('tea-ui');renderHome();show('home')});
+$('tTea').addEventListener('click',()=>{st.cat='tea';st.filter='';document.body.classList.add('tea-ui');renderHome();show('home')});
 $('snd').checked=pref.snd!==false;$('snd').addEventListener('change',e=>{pref.snd=e.target.checked;savePref()});
 // 공개 주소가 정해지면 여기에 넣어요. 비어 있으면 공유 카드를 숨겨요.
 const SHARE_URL='https://atc616-svg.github.io/steptimer/';
@@ -536,9 +593,9 @@ $('eSteps').addEventListener('click',e=>{const row=e.target.closest('.es');if(!r
 $('eSteps').addEventListener('change',e=>{if(!e.target.matches('.sk'))return;const sw=e.target.closest('.es').querySelector('.sw');const on=e.target.value==='pour';sw.disabled=!on;sw.placeholder=on?'':'붓기만';if(!on)sw.value=''});
 $('saveBtn').addEventListener('click',save);
 
-function snap(){window.claude?.hot?.snapshot?.(()=>({view:st.view==='brew'?'detail':st.view==='edit'?'home':st.view,filter:st.filter,id:st.id,c:st.c,r:st.r}))}
+function snap(){window.claude?.hot?.snapshot?.(()=>({view:st.view==='brew'?'detail':st.view==='edit'?'home':st.view,cat:st.cat,filter:st.filter,id:st.id,c:st.c,r:st.r}))}
 function hideSplash(ms){const sp=$('splash');if(!sp)return;const go=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.addEventListener('click',go,{once:true});setTimeout(go,ms)}
-function start(d){d=d||{};try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}hideSplash(d.view?0:(matchMedia('(prefers-reduced-motion: reduce)').matches?700:2400));st.filter=d.filter||'';renderHome();if(d.view==='detail'&&d.id&&all().some(r=>r.id===d.id)){st.c=d.c;st.r=d.r;openDetail(d.id,true)}else show(d.view==='home'?'home':'hub');booted=true}
+function start(d){d=d||{};try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}hideSplash(d.view?0:(matchMedia('(prefers-reduced-motion: reduce)').matches?700:2400));st.filter=d.filter||'';st.cat=d.cat||'coffee';if(st.cat==='tea')document.body.classList.add('tea-ui');renderHome();if(d.view==='detail'&&d.id&&all().some(r=>r.id===d.id)){st.c=d.c;st.r=d.r;openDetail(d.id,true)}else show(d.view==='home'?'home':'hub');booted=true}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!self.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
