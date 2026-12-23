@@ -156,6 +156,15 @@ header button{background:transparent;color:#f6ece3;border-color:#ffffff40}
 .total b{font-size:28px;font-family:"Do Hyeon";font-weight:400;color:var(--water)}
 .saved{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);min-height:0}
 .saved button{min-height:36px;font-size:13px;padding:0 12px}
+.ware{margin-top:16px}
+.ware h3{font-size:22px;margin:0 0 8px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.wc{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.wc svg{width:48px;height:48px}
+.wc b{display:block;font-size:16px}.wc b small{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
+.wc p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.wc .alt{margin-top:6px;font-size:13px;color:var(--ink);background:var(--waterSoft);border-radius:8px;padding:4px 8px}
+.tea-ui .wc .alt{background:light-dark(#e6efdc,#22301a)}
 .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;white-space:pre-wrap}
 ol.steps li{grid-template-columns:34px minmax(0,1fr) auto!important}
 ol.steps svg{width:30px;height:30px}
@@ -179,6 +188,7 @@ ol.steps small{display:block;color:var(--mute);font-size:13px}
     <div class="saved" id="saved"></div>
   </div>
   <div class="note hide" id="dnote"></div>
+  <section class="ware hide" id="dware"><h3>준비할 다기</h3><div class="wgrid" id="wgrid"></div></section>
   <ol class="steps" id="dsteps"></ol>
   <p class="src" id="dsrc"></p>
   <div class="bar"><button id="editBtn" class="hide">수정</button><button id="delBtn" class="hide">삭제</button><button class="pri" id="startBtn">추출 시작</button></div>
@@ -355,6 +365,32 @@ const TEA=[
  steps:[T('큐스 예열',10,'heat'),T('끓는 물 붓기',8,'add','팔팔 끓는 물이 좋아요'),...infuse([35,40],15,'고소한 향이 금방 우러나요')]}
 ];
 BASE.push(...TEA);
+/* 다기 목록: n 이름, h 한자·원어, r 쓰임새, a 없을 때 대신 쓰는 법, g 그림 */
+const WG=(p)=>`<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const WARE={
+ gaiwan:{n:'개완',h:'蓋碗',r:'뚜껑 달린 찻사발. 찻잎을 우리고 뚜껑 틈으로 찻물만 따라요',a:'뚜껑 있는 머그잔에 우리고 거름망으로 걸러요',g:WG('<path d="M10 22q2 14 14 14t14-14z"/><path d="M12 19q12-9 24 0"/><circle cx="24" cy="12" r="2"/><path d="M8 40q16 5 32 0"/>')},
+ gongdaobei:{n:'공도배',h:'公道杯',r:'우린 차를 한 번에 모아 잔마다 농도를 고르게 해요',a:'작은 피처나 머그잔에 먼저 모았다가 나눠 따라요',g:WG('<path d="M14 12h20l-2 26H16z"/><path d="M14 12l-5-3"/>')},
+ strainer:{n:'거름망',h:'茶濾',r:'찻잎 부스러기가 잔에 들어가지 않게 걸러요',a:'고운 체나 커피 드리퍼에 종이 필터',g:WG('<circle cx="22" cy="24" r="10"/><path d="M14 20h16M13 25h18M15 30h14M32 24h10"/>')},
+ cupcn:{n:'찻잔',h:'品茗杯',r:'한두 모금 크기의 작은 잔. 향을 맡고 맛을 봐요',a:'에스프레소 잔이나 소주잔 크기의 작은 컵',g:WG('<path d="M14 18h20l-3 16H17z"/><path d="M17 38h14"/>')},
+ glass:{n:'유리잔',h:'玻璃杯',r:'찻잎이 펴지며 가라앉는 모습을 보며 우려요',a:'손잡이 없는 투명한 내열 유리컵이면 돼요',g:WG('<path d="M15 8h18l-2 32H17z"/><path d="M19 30l4-2M25 34l4-3M21 24l3-1"/>')},
+ dagwan:{n:'다관',h:'茶罐',r:'차를 우리는 주전자. 주둥이 안쪽에 거름 구멍이 있어요',a:'거름망이 달린 작은 티포트',g:WG('<path d="M12 22q-1 15 12 15t12-15z"/><path d="M15 21q9-7 18 0"/><circle cx="24" cy="15" r="2"/><path d="M12 26q-6-1-8-7M36 24q8 1 6 10"/>')},
+ sukwoo:{n:'숙우',h:'熟盂',r:'끓인 물을 옮겨 담아 알맞은 온도로 식혀요',a:'빈 머그잔에 한 번 옮겨 담으면 약 10℃ 내려가요',g:WG('<path d="M12 18q1 18 12 18t12-18z"/><path d="M12 18l-5-4"/>')},
+ cupkr:{n:'찻잔',h:'茶盞',r:'손잡이 없는 우리 찻잔. 두 손으로 감싸 마셔요',a:'작은 찻잔이나 머그잔',g:WG('<path d="M12 18q1 16 12 16t12-16z"/>')},
+ chatak:{n:'차탁',h:'茶托',r:'찻잔 받침. 뜨거운 잔을 내려놓고 건넬 때 써요',a:'작은 접시',g:WG('<ellipse cx="24" cy="30" rx="16" ry="5"/><path d="M16 26q1 -10 8-10t8 10"/>')},
+ kyusu:{n:'큐스',h:'急須',r:'옆에 손잡이가 달린 일본 주전자. 한 손으로 기울여 따라요',a:'거름망이 달린 작은 티포트',g:WG('<path d="M12 22q-1 14 12 14t12-14z"/><path d="M15 21q9-6 18 0"/><path d="M12 26q-6-1-8-6"/><path d="M36 26h9"/>')},
+ yuzamashi:{n:'유자마시',h:'湯冷まし',r:'끓인 물을 옮겨 담아 식히는 그릇. 옮길 때마다 약 10℃씩 내려가요',a:'머그잔이나 찻잔에 옮겨 담아 식혀요',g:WG('<path d="M12 16h24l-3 20H15z"/><path d="M12 16l-4-3"/>')},
+ yunomi:{n:'유노미',h:'湯呑',r:'손잡이 없는 일본 찻잔',a:'작은 컵',g:WG('<path d="M15 12h18l-2 24H17z"/>')},
+ thermo:{n:'온도계',h:'',r:'교쿠로처럼 낮은 온도(50℃)를 맞출 때 있으면 편해요',a:'그릇을 두세 번 옮겨 담아 식혀요',g:WG('<rect x="20" y="6" width="8" height="26" rx="4"/><circle cx="24" cy="36" r="6"/><path d="M24 16v20"/>')},
+ chawan:{n:'다완',h:'茶碗',r:'말차를 젓는 넓은 사발. 차선을 마음껏 움직일 수 있어요',a:'넓고 바닥이 둥근 밥그릇이나 카페오레 볼',g:WG('<path d="M8 20q2 18 16 18t16-18z"/><path d="M18 42h12"/>')},
+ chasen:{n:'차선',h:'茶筅',r:'대나무 거품기. 말차를 빠르게 저어 고운 거품을 내요',a:'작은 전동 우유 거품기',g:WG('<path d="M24 4v14"/><path d="M18 18h12l-2 22h-8z"/><path d="M21 22v16M24 22v16M27 22v16"/>')},
+ chashaku:{n:'차샤쿠',h:'茶杓',r:'대나무 숟가락. 한 번 반 듬뿍 뜨면 약 2g',a:'작은술 1(평평하게) ≈ 2g',g:WG('<path d="M6 38L36 12"/><path d="M36 12q6-4 6 2t-6 2"/>')},
+ furui:{n:'체',h:'篩',r:'말차를 체에 걸러 덩어리를 풀어야 거품이 고와요',a:'고운 차거름망에 넣고 티스푼으로 살살 눌러요',g:WG('<circle cx="22" cy="24" r="11"/><path d="M15 19h14M13 24h18M15 29h14"/><path d="M33 24h9"/>')},
+ scale:{n:'저울',h:'',r:'0.1g 단위 저울이 있으면 찻잎 양을 정확히 맞춰요',a:'작은술로 재요. 찻잎 모양에 따라 1작은술이 약 2~3g이에요',g:WG('<rect x="8" y="22" width="32" height="16" rx="3"/><path d="M14 22v-4h20v4"/><path d="M20 30h8"/>')}
+};
+const WARE_OF={'cn-oolong':['gaiwan','gongdaobei','strainer','cupcn','scale'],'cn-shou':['gaiwan','gongdaobei','strainer','cupcn','scale'],'cn-longjing':['glass','scale'],
+ 'kr-sejak':['dagwan','sukwoo','cupkr','chatak'],'kr-jiheo':['dagwan','sukwoo','cupkr','chatak'],'kr-hwangcha':['dagwan','sukwoo','cupkr'],
+ 'jp-sencha':['kyusu','yunomi','scale'],'jp-ureshino':['kyusu','yunomi','scale'],'jp-gyokuro':['kyusu','yuzamashi','yunomi','thermo'],'jp-matcha':['chawan','chasen','chashaku','furui'],'jp-hojicha':['kyusu','yunomi']};
+
 const isTea=r=>r?.cat==='tea';
 const KEY='tteum-custom-v1';
 let custom=[];try{custom=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
@@ -430,6 +466,7 @@ function renderDetail(){const r=cur(),k=scale(),tea=isTea(r);
  const changed=Math.abs(st.c-r.c)>.01||Math.abs(st.r-r.water/r.c)>.01;
  $('saved').innerHTML=changed?`<span>바꾼 양을 이 레시피에 기억해 둘게요</span><button id="resetAmt">원래대로</button>`:'';
  $('dmeta').innerHTML=[r.champ?`세계 브루어스컵 ${esc(r.champ)} 우승`:'',tea?`차 ${esc(r.grind)}`:`비율 1:${(+st.r).toFixed(1)}`,tea?(r.steps.filter(x=>x.k==='steep').length?`${r.steps.filter(x=>x.k==='steep').length}번 우림`:''):`분쇄 ${esc(r.grind)}`,`온도 ${esc(tempTxt(r.temp))}`,r.gear?esc(r.gear):'',`총 ${fmt(tot(r))}`].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+ const wl=WARE_OF[r.id]||[];$('dware').classList.toggle('hide',!wl.length);$('wgrid').innerHTML=wl.map(k=>{const w=WARE[k];return `<div class="wc">${w.g}<div><b>${esc(w.n)}${w.h?`<small>${esc(w.h)}</small>`:''}</b><p>${esc(w.r)}</p><div class="alt">없으면: ${esc(w.a)}</div></div></div>`}).join('');
  $('dnote').classList.toggle('hide',!r.note);$('dnote').textContent=r.note?'노트: '+r.note:'';
  let t=0;$('dsteps').innerHTML=r.steps.map(s=>{const h=`<li>${sIcon(kindOf(s))}<div>${esc(s.t)}${s.n?`<small>${esc(s.n)}</small>`:''}</div><span class="g">${s.w!=null?rnd(s.w*k)+'g까지':''}<span class="du">${fmt(t)} 시작 · ${fmt(s.d)}</span></span></li>`;t+=s.d;return h}).join('');
  $('dsrc').innerHTML=r.url?`레시피 출처: <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.by)}</a>${r.yt?` · <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.yt)}" target="_blank" rel="noopener">${r.champ?'대회 영상 보기':'유튜브 영상 보기'}</a><br>원두와 장비에 따라 시간이 달라질 수 있어요. 영상과 함께 참고하세요.`:' · 원작자 영상을 함께 참고하세요.'}`:r.mine?'직접 만든 레시피예요.':'일반적인 추출 비율로 만든 기본 레시피예요.';
