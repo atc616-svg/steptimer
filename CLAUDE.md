@@ -31,7 +31,7 @@ index.html은 `<script src="recipes/*.js">`를 먼저 불러온 뒤 `window.ST`�
 ## 바꾼 뒤 꼭 할 일
 1. JS 문법 확인: `node --check recipes/파일.js`
 2. 새 파일을 추가했으면 `sw.js`의 FILES 목록에 넣기
-3. **`sw.js` 캐시 이름 숫자 올리기** (`steptimer-v16` → `v17`). 안 올리면 사용자 폰에 예전 화면이 남음
+3. **`sw.js` 캐시 이름 숫자 올리기** (`steptimer-v17` → `v18`). 안 올리면 사용자 폰에 예전 화면이 남음
 4. 커밋·푸시하면 1~2분 뒤 공개 주소에 반영
 
 ## 하지 말 것

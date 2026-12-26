@@ -1,5 +1,5 @@
 // 오프라인에서도 열리게 하고, 새 버전이 올라오면 다음 실행 때 자동으로 바뀌어요.
-const CACHE = 'steptimer-v16';
+const CACHE = 'steptimer-v17';
 const FILES = ['./', './index.html', './recipes/coffee.js', './recipes/tea.js', './recipes/var.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
